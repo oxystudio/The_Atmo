@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -863,6 +863,9 @@
 
     .nav-btn[data-filter="hanger"]{justify-content:center}
     .hero-hl-line{flex-wrap:wrap;justify-content:center;row-gap:2px}
+    .cv-draw{stroke-dasharray:1;stroke-dashoffset:0}
+    .enter .cv-draw{animation:drawN 1.1s ease-out .4s both}
+    @keyframes drawN{from{stroke-dashoffset:1}}
     .hico{display:block;width:30px;height:20px;background:currentColor;-webkit-mask:url(data:image/png;base64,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) center/contain no-repeat;mask:url(data:image/png;base64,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) center/contain no-repeat}
     #hangerView[hidden]{display:none}
     .hg-head{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
@@ -906,13 +909,13 @@
     <div id="mainView">
     <!-- Location -->
     <div class="location-bar">
-      <button class="location-pill" id="cycleCityBtn" title="Переключить город">
+      <button class="location-pill" id="cycleCityBtn" title="Switch city">
         <span class="loc-nav-icon">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/>
           </svg>
         </span>
-        <span id="activeCityTitle">Москва</span>
+        <span id="activeCityTitle">Moscow</span>
         <span class="loc-caret">▾</span>
       </button>
     </div>
@@ -927,7 +930,7 @@
         type="text"
         id="searchInput"
         class="search-input"
-        placeholder="Поиск из 38 городов (Москва, Ижевск, Токио)..."
+        placeholder="Search 38 cities (Moscow, Tokyo, Paris)..."
         autocomplete="off"
       />
       <button class="search-clear" id="searchClear">✕</button>
@@ -941,8 +944,8 @@
 
     <!-- Filtered Cities List -->
     <div class="section-head">
-      <h2 class="section-title" id="listSectionTitle">Избранные города</h2>
-      <span class="section-badge" id="listCountBadge">2 из 38</span>
+      <h2 class="section-title" id="listSectionTitle">Favorite cities</h2>
+      <span class="section-badge" id="listCountBadge">2 of 38</span>
     </div>
     <div class="city-list" id="cityListContainer"></div>
     </div>
@@ -958,12 +961,12 @@
   <!-- Bottom Tab Navigation -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
-      <button class="nav-btn" data-filter="hanger" aria-label="Вешалка"><span class="hico"></span></button>
+      <button class="nav-btn" data-filter="hanger" aria-label="Hanger"><span class="hico"></span></button>
       <button class="nav-btn active" data-filter="fav">
         <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 3L4 9v12h5v-7h6v7h5V9z"/>
         </svg>
-        <span>Главная ★</span>
+        <span>Home ★</span>
       </button>
       <button class="nav-btn" data-filter="ru">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -971,24 +974,24 @@
           <line x1="8" y1="2" x2="8" y2="18"></line>
           <line x1="16" y1="6" x2="16" y2="22"></line>
         </svg>
-        <span>Россия</span>
+        <span>Russia</span>
       </button>
       <button class="nav-btn" data-filter="world">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
         </svg>
-        <span>Столицы</span>
+        <span>Capitals</span>
       </button>
       <button class="nav-btn" data-filter="all">
         <svg viewBox="0 0 24 24" fill="currentColor">
           <circle cx="6" cy="9" r="1.6"/><circle cx="12" cy="9" r="1.6"/><circle cx="18" cy="9" r="1.6"/>
           <circle cx="6" cy="15" r="1.6"/><circle cx="12" cy="15" r="1.6"/><circle cx="18" cy="15" r="1.6"/>
         </svg>
-        <span>Все</span>
+        <span>All</span>
       </button>
       <button class="nav-btn" data-filter="settings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
-        <span>Настройки</span>
+        <span>Settings</span>
       </button>
     </div>
   </nav>
@@ -1005,53 +1008,53 @@
 
     const CITIES = [
       // Russia (20)
-      { id: 'moscow', group: 'ru', name: 'Москва', country: 'Россия', tz: 'Europe/Moscow', utcOffset: 3, lat: 55.7558, lon: 37.6173, bias: 0.4, rainBias: 4, baseTemp: 2.0 },
-      { id: 'izhevsk', group: 'ru', name: 'Ижевск', country: 'Россия · Удмуртия', tz: 'Europe/Samara', utcOffset: 4, lat: 56.8527, lon: 53.2115, bias: -0.4, rainBias: 5, baseTemp: 3.0 },
-      { id: 'spb', group: 'ru', name: 'Санкт-Петербург', country: 'Россия', tz: 'Europe/Moscow', utcOffset: 3, lat: 59.9343, lon: 30.3351, bias: 0.3, rainBias: 6, baseTemp: 3.5 },
-      { id: 'kazan', group: 'ru', name: 'Казань', country: 'Россия · Татарстан', tz: 'Europe/Moscow', utcOffset: 3, lat: 55.7961, lon: 49.1064, bias: -0.3, rainBias: 4, baseTemp: 2.8 },
-      { id: 'ekb', group: 'ru', name: 'Екатеринбург', country: 'Россия · Урал', tz: 'Asia/Yekaterinburg', utcOffset: 5, lat: 56.8389, lon: 60.6057, bias: -0.4, rainBias: 4, baseTemp: 1.5 },
-      { id: 'novosibirsk', group: 'ru', name: 'Новосибирск', country: 'Россия · Сибирь', tz: 'Asia/Novosibirsk', utcOffset: 7, lat: 55.0084, lon: 82.9357, bias: -0.5, rainBias: 3, baseTemp: -1.0 },
-      { id: 'nn', group: 'ru', name: 'Нижний Новгород', country: 'Россия', tz: 'Europe/Moscow', utcOffset: 3, lat: 56.2965, lon: 43.9361, bias: 0.2, rainBias: 4, baseTemp: 1.8 },
-      { id: 'krasnodar', group: 'ru', name: 'Краснодар', country: 'Россия · Кубань', tz: 'Europe/Moscow', utcOffset: 3, lat: 45.0355, lon: 38.9753, bias: 0.5, rainBias: 3, baseTemp: 15.5 },
-      { id: 'sochi', group: 'ru', name: 'Сочи', country: 'Россия · Черное море', tz: 'Europe/Moscow', utcOffset: 3, lat: 43.5855, lon: 39.7231, bias: 0.4, rainBias: 5, baseTemp: 19.0 },
-      { id: 'samara', group: 'ru', name: 'Самара', country: 'Россия', tz: 'Europe/Samara', utcOffset: 4, lat: 53.1959, lon: 50.1002, bias: 0.3, rainBias: 3, baseTemp: 5.5 },
-      { id: 'ufa', group: 'ru', name: 'Уфа', country: 'Россия · Башкортостан', tz: 'Asia/Yekaterinburg', utcOffset: 5, lat: 54.7388, lon: 55.9721, bias: -0.3, rainBias: 4, baseTemp: 3.2 },
-      { id: 'chelyabinsk', group: 'ru', name: 'Челябинск', country: 'Россия · Урал', tz: 'Asia/Yekaterinburg', utcOffset: 5, lat: 55.1644, lon: 61.4368, bias: -0.4, rainBias: 3, baseTemp: 2.0 },
-      { id: 'rostov', group: 'ru', name: 'Ростов-на-Дону', country: 'Россия', tz: 'Europe/Moscow', utcOffset: 3, lat: 47.2357, lon: 39.7015, bias: 0.4, rainBias: 3, baseTemp: 11.0 },
-      { id: 'perm', group: 'ru', name: 'Пермь', country: 'Россия · Прикамье', tz: 'Asia/Yekaterinburg', utcOffset: 5, lat: 58.0105, lon: 56.2502, bias: -0.4, rainBias: 5, baseTemp: 1.2 },
-      { id: 'voronezh', group: 'ru', name: 'Воронеж', country: 'Россия', tz: 'Europe/Moscow', utcOffset: 3, lat: 51.6720, lon: 39.1843, bias: 0.3, rainBias: 3, baseTemp: 6.5 },
-      { id: 'volgograd', group: 'ru', name: 'Волгоград', country: 'Россия', tz: 'Europe/Volgograd', utcOffset: 3, lat: 48.7080, lon: 44.5133, bias: 0.3, rainBias: 2, baseTemp: 8.5 },
-      { id: 'krasnoyarsk', group: 'ru', name: 'Красноярск', country: 'Россия · Сибирь', tz: 'Asia/Krasnoyarsk', utcOffset: 7, lat: 56.0153, lon: 92.8932, bias: -0.5, rainBias: 4, baseTemp: -1.5 },
-      { id: 'omsk', group: 'ru', name: 'Омск', country: 'Россия · Сибирь', tz: 'Asia/Omsk', utcOffset: 6, lat: 54.9885, lon: 73.3242, bias: -0.4, rainBias: 3, baseTemp: 0.2 },
-      { id: 'vladivostok', group: 'ru', name: 'Владивосток', country: 'Россия · Приморье', tz: 'Asia/Vladivostok', utcOffset: 10, lat: 43.1155, lon: 131.8855, bias: 0.4, rainBias: 4, baseTemp: 7.0 },
-      { id: 'kaliningrad', group: 'ru', name: 'Калининград', country: 'Россия', tz: 'Europe/Kaliningrad', utcOffset: 2, lat: 54.7104, lon: 20.4522, bias: 0.3, rainBias: 5, baseTemp: 8.5 },
+      { id: 'moscow', group: 'ru', name: 'Moscow', country: 'Russia', tz: 'Europe/Moscow', utcOffset: 3, lat: 55.7558, lon: 37.6173, bias: 0.4, rainBias: 4, baseTemp: 2.0 },
+      { id: 'izhevsk', group: 'ru', name: 'Izhevsk', country: 'Russia · Udmurtia', tz: 'Europe/Samara', utcOffset: 4, lat: 56.8527, lon: 53.2115, bias: -0.4, rainBias: 5, baseTemp: 3.0 },
+      { id: 'spb', group: 'ru', name: 'Saint Petersburg', country: 'Russia', tz: 'Europe/Moscow', utcOffset: 3, lat: 59.9343, lon: 30.3351, bias: 0.3, rainBias: 6, baseTemp: 3.5 },
+      { id: 'kazan', group: 'ru', name: 'Kazan', country: 'Russia · Tatarstan', tz: 'Europe/Moscow', utcOffset: 3, lat: 55.7961, lon: 49.1064, bias: -0.3, rainBias: 4, baseTemp: 2.8 },
+      { id: 'ekb', group: 'ru', name: 'Yekaterinburg', country: 'Russia · Urals', tz: 'Asia/Yekaterinburg', utcOffset: 5, lat: 56.8389, lon: 60.6057, bias: -0.4, rainBias: 4, baseTemp: 1.5 },
+      { id: 'novosibirsk', group: 'ru', name: 'Novosibirsk', country: 'Russia · Siberia', tz: 'Asia/Novosibirsk', utcOffset: 7, lat: 55.0084, lon: 82.9357, bias: -0.5, rainBias: 3, baseTemp: -1.0 },
+      { id: 'nn', group: 'ru', name: 'Nizhny Novgorod', country: 'Russia', tz: 'Europe/Moscow', utcOffset: 3, lat: 56.2965, lon: 43.9361, bias: 0.2, rainBias: 4, baseTemp: 1.8 },
+      { id: 'krasnodar', group: 'ru', name: 'Krasnodar', country: 'Russia · Kuban', tz: 'Europe/Moscow', utcOffset: 3, lat: 45.0355, lon: 38.9753, bias: 0.5, rainBias: 3, baseTemp: 15.5 },
+      { id: 'sochi', group: 'ru', name: 'Sochi', country: 'Russia · Black Sea', tz: 'Europe/Moscow', utcOffset: 3, lat: 43.5855, lon: 39.7231, bias: 0.4, rainBias: 5, baseTemp: 19.0 },
+      { id: 'samara', group: 'ru', name: 'Samara', country: 'Russia', tz: 'Europe/Samara', utcOffset: 4, lat: 53.1959, lon: 50.1002, bias: 0.3, rainBias: 3, baseTemp: 5.5 },
+      { id: 'ufa', group: 'ru', name: 'Ufa', country: 'Russia · Bashkortostan', tz: 'Asia/Yekaterinburg', utcOffset: 5, lat: 54.7388, lon: 55.9721, bias: -0.3, rainBias: 4, baseTemp: 3.2 },
+      { id: 'chelyabinsk', group: 'ru', name: 'Chelyabinsk', country: 'Russia · Urals', tz: 'Asia/Yekaterinburg', utcOffset: 5, lat: 55.1644, lon: 61.4368, bias: -0.4, rainBias: 3, baseTemp: 2.0 },
+      { id: 'rostov', group: 'ru', name: 'Rostov-on-Don', country: 'Russia', tz: 'Europe/Moscow', utcOffset: 3, lat: 47.2357, lon: 39.7015, bias: 0.4, rainBias: 3, baseTemp: 11.0 },
+      { id: 'perm', group: 'ru', name: 'Perm', country: 'Russia · Kama region', tz: 'Asia/Yekaterinburg', utcOffset: 5, lat: 58.0105, lon: 56.2502, bias: -0.4, rainBias: 5, baseTemp: 1.2 },
+      { id: 'voronezh', group: 'ru', name: 'Voronezh', country: 'Russia', tz: 'Europe/Moscow', utcOffset: 3, lat: 51.6720, lon: 39.1843, bias: 0.3, rainBias: 3, baseTemp: 6.5 },
+      { id: 'volgograd', group: 'ru', name: 'Volgograd', country: 'Russia', tz: 'Europe/Volgograd', utcOffset: 3, lat: 48.7080, lon: 44.5133, bias: 0.3, rainBias: 2, baseTemp: 8.5 },
+      { id: 'krasnoyarsk', group: 'ru', name: 'Krasnoyarsk', country: 'Russia · Siberia', tz: 'Asia/Krasnoyarsk', utcOffset: 7, lat: 56.0153, lon: 92.8932, bias: -0.5, rainBias: 4, baseTemp: -1.5 },
+      { id: 'omsk', group: 'ru', name: 'Omsk', country: 'Russia · Siberia', tz: 'Asia/Omsk', utcOffset: 6, lat: 54.9885, lon: 73.3242, bias: -0.4, rainBias: 3, baseTemp: 0.2 },
+      { id: 'vladivostok', group: 'ru', name: 'Vladivostok', country: 'Russia · Primorye', tz: 'Asia/Vladivostok', utcOffset: 10, lat: 43.1155, lon: 131.8855, bias: 0.4, rainBias: 4, baseTemp: 7.0 },
+      { id: 'kaliningrad', group: 'ru', name: 'Kaliningrad', country: 'Russia', tz: 'Europe/Kaliningrad', utcOffset: 2, lat: 54.7104, lon: 20.4522, bias: 0.3, rainBias: 5, baseTemp: 8.5 },
 
       // World Capitals (18)
-      { id: 'minsk', group: 'world', name: 'Минск', country: 'Беларусь · Столица', tz: 'Europe/Minsk', utcOffset: 3, lat: 53.9006, lon: 27.5590, bias: 0.3, rainBias: 4, baseTemp: 6.8 },
-      { id: 'astana', group: 'world', name: 'Астана', country: 'Казахстан · Столица', tz: 'Asia/Almaty', utcOffset: 5, lat: 51.1694, lon: 71.4491, bias: -0.4, rainBias: 3, baseTemp: 1.8 },
-      { id: 'beijing', group: 'world', name: 'Пекин', country: 'Китай · Столица', tz: 'Asia/Shanghai', utcOffset: 8, lat: 39.9042, lon: 116.4074, bias: 0.4, rainBias: 2, baseTemp: 12.6 },
-      { id: 'tokyo', group: 'world', name: 'Токио', country: 'Япония · Столица', tz: 'Asia/Tokyo', utcOffset: 9, lat: 35.6762, lon: 139.6503, bias: 0.3, rainBias: 4, baseTemp: 17.4 },
-      { id: 'seoul', group: 'world', name: 'Сеул', country: 'Южная Корея · Столица', tz: 'Asia/Seoul', utcOffset: 9, lat: 37.5665, lon: 126.9780, bias: 0.3, rainBias: 4, baseTemp: 13.8 },
-      { id: 'new_delhi', group: 'world', name: 'Нью-Дели', country: 'Индия · Столица', tz: 'Asia/Kolkata', utcOffset: 5.5, lat: 28.6139, lon: 77.2090, bias: 0.5, rainBias: 2, baseTemp: 28.5 },
-      { id: 'abu_dhabi', group: 'world', name: 'Абу-Даби', country: 'ОАЭ · Столица', tz: 'Asia/Dubai', utcOffset: 4, lat: 24.4539, lon: 54.3773, bias: 0.4, rainBias: 1, baseTemp: 30.8 },
-      { id: 'ankara', group: 'world', name: 'Анкара', country: 'Турция · Столица', tz: 'Europe/Istanbul', utcOffset: 3, lat: 39.9334, lon: 32.8597, bias: 0.4, rainBias: 3, baseTemp: 14.1 },
-      { id: 'london', group: 'world', name: 'Лондон', country: 'Великобритания · Столица', tz: 'Europe/London', utcOffset: 0, lat: 51.5074, lon: -0.1278, bias: 0.3, rainBias: 5, baseTemp: 11.5 },
-      { id: 'paris', group: 'world', name: 'Париж', country: 'Франция · Столица', tz: 'Europe/Paris', utcOffset: 1, lat: 48.8566, lon: 2.3522, bias: 0.3, rainBias: 4, baseTemp: 12.4 },
-      { id: 'berlin', group: 'world', name: 'Берлин', country: 'Германия · Столица', tz: 'Europe/Berlin', utcOffset: 1, lat: 52.5200, lon: 13.4050, bias: 0.3, rainBias: 4, baseTemp: 10.2 },
-      { id: 'rome', group: 'world', name: 'Рим', country: 'Италия · Столица', tz: 'Europe/Rome', utcOffset: 1, lat: 41.9028, lon: 12.4964, bias: 0.4, rainBias: 3, baseTemp: 18.5 },
-      { id: 'madrid', group: 'world', name: 'Мадрид', country: 'Испания · Столица', tz: 'Europe/Madrid', utcOffset: 1, lat: 40.4168, lon: -3.7038, bias: 0.4, rainBias: 2, baseTemp: 16.2 },
-      { id: 'washington', group: 'world', name: 'Вашингтон', country: 'США · Столица', tz: 'America/New_York', utcOffset: -5, lat: 38.9072, lon: -77.0369, bias: 0.4, rainBias: 3, baseTemp: 15.1 },
-      { id: 'ottawa', group: 'world', name: 'Оттава', country: 'Канада · Столица', tz: 'America/Toronto', utcOffset: -5, lat: 45.4215, lon: -75.6972, bias: -0.3, rainBias: 4, baseTemp: 7.4 },
-      { id: 'brasilia', group: 'world', name: 'Бразилиа', country: 'Бразилия · Столица', tz: 'America/Sao_Paulo', utcOffset: -3, lat: -15.7975, lon: -47.8919, bias: 0.5, rainBias: 5, baseTemp: 26.4 },
-      { id: 'cairo', group: 'world', name: 'Каир', country: 'Египет · Столица', tz: 'Africa/Cairo', utcOffset: 2, lat: 30.0444, lon: 31.2357, bias: 0.4, rainBias: 1, baseTemp: 25.2 },
-      { id: 'bangkok', group: 'world', name: 'Бангкок', country: 'Таиланд · Столица', tz: 'Asia/Bangkok', utcOffset: 7, lat: 13.7563, lon: 100.5018, bias: 0.5, rainBias: 5, baseTemp: 31.5 }
+      { id: 'minsk', group: 'world', name: 'Minsk', country: 'Belarus · Capital', tz: 'Europe/Minsk', utcOffset: 3, lat: 53.9006, lon: 27.5590, bias: 0.3, rainBias: 4, baseTemp: 6.8 },
+      { id: 'astana', group: 'world', name: 'Astana', country: 'Kazakhstan · Capital', tz: 'Asia/Almaty', utcOffset: 5, lat: 51.1694, lon: 71.4491, bias: -0.4, rainBias: 3, baseTemp: 1.8 },
+      { id: 'beijing', group: 'world', name: 'Beijing', country: 'China · Capital', tz: 'Asia/Shanghai', utcOffset: 8, lat: 39.9042, lon: 116.4074, bias: 0.4, rainBias: 2, baseTemp: 12.6 },
+      { id: 'tokyo', group: 'world', name: 'Tokyo', country: 'Japan · Capital', tz: 'Asia/Tokyo', utcOffset: 9, lat: 35.6762, lon: 139.6503, bias: 0.3, rainBias: 4, baseTemp: 17.4 },
+      { id: 'seoul', group: 'world', name: 'Seoul', country: 'South Korea · Capital', tz: 'Asia/Seoul', utcOffset: 9, lat: 37.5665, lon: 126.9780, bias: 0.3, rainBias: 4, baseTemp: 13.8 },
+      { id: 'new_delhi', group: 'world', name: 'New Delhi', country: 'India · Capital', tz: 'Asia/Kolkata', utcOffset: 5.5, lat: 28.6139, lon: 77.2090, bias: 0.5, rainBias: 2, baseTemp: 28.5 },
+      { id: 'abu_dhabi', group: 'world', name: 'Abu Dhabi', country: 'UAE · Capital', tz: 'Asia/Dubai', utcOffset: 4, lat: 24.4539, lon: 54.3773, bias: 0.4, rainBias: 1, baseTemp: 30.8 },
+      { id: 'ankara', group: 'world', name: 'Ankara', country: 'Turkey · Capital', tz: 'Europe/Istanbul', utcOffset: 3, lat: 39.9334, lon: 32.8597, bias: 0.4, rainBias: 3, baseTemp: 14.1 },
+      { id: 'london', group: 'world', name: 'London', country: 'United Kingdom · Capital', tz: 'Europe/London', utcOffset: 0, lat: 51.5074, lon: -0.1278, bias: 0.3, rainBias: 5, baseTemp: 11.5 },
+      { id: 'paris', group: 'world', name: 'Paris', country: 'France · Capital', tz: 'Europe/Paris', utcOffset: 1, lat: 48.8566, lon: 2.3522, bias: 0.3, rainBias: 4, baseTemp: 12.4 },
+      { id: 'berlin', group: 'world', name: 'Berlin', country: 'Germany · Capital', tz: 'Europe/Berlin', utcOffset: 1, lat: 52.5200, lon: 13.4050, bias: 0.3, rainBias: 4, baseTemp: 10.2 },
+      { id: 'rome', group: 'world', name: 'Rome', country: 'Italy · Capital', tz: 'Europe/Rome', utcOffset: 1, lat: 41.9028, lon: 12.4964, bias: 0.4, rainBias: 3, baseTemp: 18.5 },
+      { id: 'madrid', group: 'world', name: 'Madrid', country: 'Spain · Capital', tz: 'Europe/Madrid', utcOffset: 1, lat: 40.4168, lon: -3.7038, bias: 0.4, rainBias: 2, baseTemp: 16.2 },
+      { id: 'washington', group: 'world', name: 'Washington', country: 'USA · Capital', tz: 'America/New_York', utcOffset: -5, lat: 38.9072, lon: -77.0369, bias: 0.4, rainBias: 3, baseTemp: 15.1 },
+      { id: 'ottawa', group: 'world', name: 'Ottawa', country: 'Canada · Capital', tz: 'America/Toronto', utcOffset: -5, lat: 45.4215, lon: -75.6972, bias: -0.3, rainBias: 4, baseTemp: 7.4 },
+      { id: 'brasilia', group: 'world', name: 'Brasília', country: 'Brazil · Capital', tz: 'America/Sao_Paulo', utcOffset: -3, lat: -15.7975, lon: -47.8919, bias: 0.5, rainBias: 5, baseTemp: 26.4 },
+      { id: 'cairo', group: 'world', name: 'Cairo', country: 'Egypt · Capital', tz: 'Africa/Cairo', utcOffset: 2, lat: 30.0444, lon: 31.2357, bias: 0.4, rainBias: 1, baseTemp: 25.2 },
+      { id: 'bangkok', group: 'world', name: 'Bangkok', country: 'Thailand · Capital', tz: 'Asia/Bangkok', utcOffset: 7, lat: 13.7563, lon: 100.5018, bias: 0.5, rainBias: 5, baseTemp: 31.5 }
     ];
 
-    const DAY_LABELS = ['Сегодня', 'Завтра', 'Послезавтра'];
+    const DAY_LABELS = ['Today', 'Tomorrow', 'Day after'];
     let currentFilter = 'fav';
     let selectedCityId = 'moscow';
     let searchQuery = '';
-    let lastUpdatedLabel = 'Актуально · 38 городов';
+    let lastUpdatedLabel = 'Updated · 38 cities';
     let weatherMap = {};
     let favorites = new Set(['moscow', 'izhevsk']);
     let lastCityId = null, lastHeroTemp = null, popId = null;
@@ -1081,8 +1084,8 @@
       if (!fbUser) return;
       try {
         await fbDb.collection('users').doc(fbUser.uid).set({ wardrobe, log: wlog, favs: [...favorites], accent: settings.accent, updated: Number(localStorage.getItem('atmo_updated')) || Date.now() });
-        syncMsg = 'Записи сохранены в аккаунте ✓';
-      } catch (_) { syncMsg = 'Не удалось сохранить в облаке'; }
+        syncMsg = 'Saved to your account ✓';
+      } catch (_) { syncMsg = 'Could not save to the cloud'; }
       if (currentFilter === 'settings') renderSettings();
     }
     async function pullCloud() {
@@ -1093,7 +1096,7 @@
         if (!localStorage.getItem(fk)) {
           const uniq = (a, kf) => { const m = new Map(); a.forEach(x => { const k = kf(x), o = m.get(k); if (!o || x.id > o.id) m.set(k, x); }); return [...m.values()]; };
           wardrobe = uniq([...(d.wardrobe || []), ...wardrobe], x => x.name + '|' + x.cat);
-          wlog = uniq([...(d.log || []), ...wlog], x => x.date + '|' + x.cityId).sort((a, b) => b.date.localeCompare(a.date));
+          wlog = uniq([...(d.log || []), ...wlog], x => x.id).sort((a, b) => b.date.localeCompare(a.date));
           favorites = new Set([...(d.favs || []), ...favorites]);
           if (d.accent && !(d.accent === '#d6683b' && settings.accent !== '#d6683b')) { settings.accent = d.accent; applyAccent(d.accent); }
           localStorage.setItem(fk, '1'); localStorage.setItem('atmo_updated', String(Date.now()));
@@ -1101,27 +1104,27 @@
         } else if ((d.updated || 0) > local) {
           wardrobe = d.wardrobe || []; wlog = d.log || []; if (d.favs && d.favs.length) favorites = new Set(d.favs);
           if (d.accent) { settings.accent = d.accent; applyAccent(d.accent); }
-          localStorage.setItem('atmo_updated', String(d.updated)); persistLocal(); syncMsg = 'Записи сохранены в аккаунте ✓';
+          localStorage.setItem('atmo_updated', String(d.updated)); persistLocal(); syncMsg = 'Saved to your account ✓';
         } else if (local > (d.updated || 0)) { await pushCloud(); }
         hInit = ''; render();
-      } catch (_) { syncMsg = 'Нет связи с облаком'; if (currentFilter === 'settings') renderSettings(); }
+      } catch (_) { syncMsg = 'No connection to the cloud'; if (currentFilter === 'settings') renderSettings(); }
     }
     async function authDo(mode) {
       const e = document.getElementById('aEmail').value.trim(), p = document.getElementById('aPass').value;
       try { authMsg = ''; mode === 'up' ? await fbAuth.createUserWithEmailAndPassword(e, p) : await fbAuth.signInWithEmailAndPassword(e, p); }
       catch (err) {
-        authMsg = { 'auth/invalid-credential': 'Неверная почта или пароль', 'auth/wrong-password': 'Неверная почта или пароль', 'auth/user-not-found': 'Аккаунт не найден',
-          'auth/email-already-in-use': 'Эта почта уже зарегистрирована', 'auth/weak-password': 'Пароль — минимум 6 символов', 'auth/invalid-email': 'Проверьте почту' }[err.code] || 'Не удалось войти';
+        authMsg = { 'auth/invalid-credential': 'Wrong email or password', 'auth/wrong-password': 'Wrong email or password', 'auth/user-not-found': 'Account not found',
+          'auth/email-already-in-use': 'This email is already registered', 'auth/weak-password': 'Password must be at least 6 characters', 'auth/invalid-email': 'Check your email address' }[err.code] || 'Could not sign in';
         renderSettings();
       }
     }
     function authOut() { fbAuth.signOut(); syncMsg = ''; }
     function accountHTML() {
-      if (!fbAuth) return '<div class="set-note">Вход временно недоступен</div>';
-      if (fbUser) return `<div class="set-note">Вы вошли как ${esc(fbUser.email)}</div><div class="set-note ok" style="margin:6px 0 10px">${syncMsg || 'Записи сохраняются в аккаунте'}</div><button class="set-btn ghost" onclick="authOut()">Выйти</button>`;
-      return `<div class="set-note">Войдите, чтобы гардероб и записи были на всех ваших устройствах.</div>
-        <input class="set-input" id="aEmail" type="email" placeholder="Почта" autocomplete="email"><input class="set-input" id="aPass" type="password" placeholder="Пароль (от 6 символов)" autocomplete="current-password">
-        <div class="add-row" style="grid-template-columns:1fr 1fr"><button class="set-btn" onclick="authDo('in')">Войти</button><button class="set-btn ghost" onclick="authDo('up')">Создать аккаунт</button></div><div class="set-note ok">${authMsg}</div>`;
+      if (!fbAuth) return '<div class="set-note">Sign-in is temporarily unavailable</div>';
+      if (fbUser) return `<div class="set-note">Signed in as ${esc(fbUser.email)}</div><div class="set-note ok" style="margin:6px 0 10px">${syncMsg || 'Your data is saved to your account'}</div><button class="set-btn ghost" onclick="authOut()">Sign out</button>`;
+      return `<div class="set-note">Sign in to keep your wardrobe and entries on all your devices.</div>
+        <input class="set-input" id="aEmail" type="email" placeholder="Email" autocomplete="email"><input class="set-input" id="aPass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
+        <div class="add-row" style="grid-template-columns:1fr 1fr"><button class="set-btn" onclick="authDo('in')">Sign in</button><button class="set-btn ghost" onclick="authDo('up')">Create account</button></div><div class="set-note ok">${authMsg}</div>`;
     }
     let ACCENT = '#d6683b', ACCENT_RGB = '214,104,59';
     const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (_) { return d; } };
@@ -1135,12 +1138,12 @@
     wlog.forEach(e => { if (Array.isArray(e.items)) { const o = { head: [], top: [], bottom: [], shoes: [] }; e.items.forEach(n => o[wardrobe.find(x => x.name === n)?.cat || 'top'].push(n)); e.items = o; } });
     let wapiStatus = 'off';
     const waAt = {}, waBusy = {};
-    const PRESETS = [['Оранжевый', '#d6683b'], ['Тиффани', '#0abab5']];
-    const SLOTS = [['head', 'Головной убор'], ['top', 'Верхняя часть'], ['bottom', 'Нижняя часть'], ['shoes', 'Обувь']];
-    const FEEL = { cold: 'Холодно', cool: 'Прохладно', ok: 'В самый раз', warm: 'Тепло', hot: 'Жарко' };
+    const PRESETS = [['Orange', '#d6683b'], ['Tiffany', '#0abab5']];
+    const SLOTS = [['head', 'Headwear'], ['top', 'Top'], ['bottom', 'Bottom'], ['shoes', 'Shoes']];
+    const FEEL = { cold: 'Cold', cool: 'Cool', ok: 'Just right', warm: 'Warm', hot: 'Hot' };
     const FEEL_COLOR = { cold: '#2f6fe0', cool: '#7cc8f0', ok: '#3fbf6e', warm: '#f2cf3d', hot: '#e5483a' };
     const HANGER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10.2V9a2.4 2.4 0 1 1 2.4-2.4"/><path d="M12 10.2 3.2 15.6a1.5 1.5 0 0 0 .8 2.8h16a1.5 1.5 0 0 0 .8-2.8L12 10.2Z"/></svg>';
-    const srcLine = d => d.waMax != null ? 'Среднее по двум прогнозам' : 'Прогноз';
+    const srcLine = d => d.waMax != null ? 'Average of two forecasts' : 'Forecast';
 
     function applyAccent(hex) {
       ACCENT = hex; const n = parseInt(hex.slice(1), 16);
@@ -1153,21 +1156,21 @@
       wardrobe.push({ id: 'w' + Date.now(), name: n, cat: document.getElementById('wCat').value }); save('atmo_wardrobe', wardrobe); renderSettings();
     }
     function delItem(id) { wardrobe = wardrobe.filter(w => w.id !== id); save('atmo_wardrobe', wardrobe); renderSettings(); }
-    function clearLog() { if (confirm('Удалить все записи дневника?')) { wlog = []; save('atmo_log', wlog); renderSettings(); } }
+    function clearLog() { if (confirm('Delete all diary entries?')) { wlog = []; save('atmo_log', wlog); renderSettings(); } }
 
     function renderSettings() {
       const isPreset = PRESETS.some(p => p[1] === settings.accent);
       document.getElementById('settingsView').innerHTML = `
-        <div class="section-head"><h2 class="section-title">Настройки</h2></div>
-        <div class="set-card"><div class="set-h">Акцентный цвет</div><div class="swatches">
+        <div class="section-head"><h2 class="section-title">Settings</h2></div>
+        <div class="set-card"><div class="set-h">Accent color</div><div class="swatches">
           ${PRESETS.map(p => `<button class="sw ${settings.accent === p[1] ? 'on' : ''}" style="--c:${p[1]}" onclick="setAccent('${p[1]}')"><i></i>${p[0]}</button>`).join('')}
-          <label class="sw ${isPreset ? '' : 'on'}" style="--c:${settings.accent}"><i></i>Свой цвет<input type="color" value="${settings.accent}" oninput="setAccent(this.value,true)" onchange="renderSettings()"></label>
+          <label class="sw ${isPreset ? '' : 'on'}" style="--c:${settings.accent}"><i></i>Custom color<input type="color" value="${settings.accent}" oninput="setAccent(this.value,true)" onchange="renderSettings()"></label>
         </div></div>
-        <div class="set-card"><div class="set-h">Аккаунт</div>${accountHTML()}</div>
-        <div class="set-card"><div class="set-h">Гардероб</div>
-          <div class="add-row"><input class="set-input" id="wName" placeholder="Например: пуховик, шарф"><button class="set-btn" onclick="addItem()">Добавить</button><select class="set-input" id="wCat">${SLOTS.map(c => `<option value="${c[0]}">${c[1]}</option>`).join('')}</select></div>
-          ${wardrobe.length ? SLOTS.filter(c => wardrobe.some(w => w.cat === c[0])).map(c => `<div class="cat-h">${c[1]}</div><div class="tags">${wardrobe.filter(w => w.cat === c[0]).map(w => `<span class="tag">${esc(w.name)}<button onclick="delItem('${w.id}')">✕</button></span>`).join('')}</div>`).join('') : '<div class="set-note">Пока пусто. Добавьте всё, что носите.</div>'}</div>
-        <div class="set-card"><div class="set-h">Дневник одежды</div><div class="set-note" style="margin-bottom:8px">Записей: ${wlog.length}</div>${wlog.length ? '<button class="set-btn ghost" onclick="clearLog()">Очистить дневник</button>' : ''}</div>`;
+        <div class="set-card"><div class="set-h">Account</div>${accountHTML()}</div>
+        <div class="set-card"><div class="set-h">Wardrobe</div>
+          <div class="add-row"><input class="set-input" id="wName" placeholder="e.g. parka, scarf"><button class="set-btn" onclick="addItem()">Add</button><select class="set-input" id="wCat">${SLOTS.map(c => `<option value="${c[0]}">${c[1]}</option>`).join('')}</select></div>
+          ${wardrobe.length ? SLOTS.filter(c => wardrobe.some(w => w.cat === c[0])).map(c => `<div class="cat-h">${c[1]}</div><div class="tags">${wardrobe.filter(w => w.cat === c[0]).map(w => `<span class="tag">${esc(w.name)}<button onclick="delItem('${w.id}')">✕</button></span>`).join('')}</div>`).join('') : '<div class="set-note">Nothing here yet. Add everything you wear.</div>'}</div>
+        <div class="set-card"><div class="set-h">Outfit diary</div><div class="set-note" style="margin-bottom:8px">Entries: ${wlog.length}</div>${wlog.length ? '<button class="set-btn ghost" onclick="clearLog()">Clear diary</button>' : ''}</div>`;
     }
 
     async function fetchWa(city) {
@@ -1182,7 +1185,7 @@
         if (!res.ok) throw 0;
         const j = await res.json(), fd = j.forecast.forecastday, hrs = fd.flatMap(d => d.hour), h0 = Math.floor(getCityNowMinutes(city.utcOffset) / 60);
         (rawMap[city.id] = rawMap[city.id] || {}).wa = {
-          currentTemp: j.current.temp_c, wind: j.current.wind_kph / 3.6, max: fd.map(d => d.day.maxtemp_c), min: fd.map(d => d.day.mintemp_c), rain: fd.map(d => d.day.daily_chance_of_rain),
+          currentTemp: j.current.temp_c, wind: j.current.wind_kph / 3.6, dayTemps: fd[0].hour.map(h => h.temp_c), max: fd.map(d => d.day.maxtemp_c), min: fd.map(d => d.day.mintemp_c), rain: fd.map(d => d.day.daily_chance_of_rain),
           timeline: Array.from({ length: 48 }, (_, i) => ({ prob: hrs[h0 + i]?.chance_of_rain ?? 0, mm: hrs[h0 + i]?.precip_mm ?? 0 }))
         };
         wapiStatus = 'ok'; rebuild(city); saveRaw(city.id);
@@ -1192,14 +1195,15 @@
 
     /* ---- Вешалка: отдельный раздел ---- */
     let hPick = { head: [], top: [], bottom: [], shoes: [] }, hFeel = null, hInit = '';
-    const fmtWind = v => v == null ? '—' : v.toFixed(1) + ' м/с';
+    const fmtWind = v => v == null ? '—' : v.toFixed(1) + ' m/s';
     const RANK = { ok: 0, warm: 1, cool: 2, hot: 3, cold: 4 };
-    const todayEntry = () => wlog.find(e => e.date === getLocalIsoDate(0) && e.cityId === selectedCityId);
+    const curEntry = w => wlog.filter(e => e.date === getLocalIsoDate(0) && e.cityId === selectedCityId && e.w && Math.abs(e.w.now - w.now) <= 1.5).sort((a, b) => Math.abs(a.w.now - w.now) - Math.abs(b.w.now - w.now))[0];
     const wSnap = st => { const d = st.days[0]; return { now: st.currentNow, max: d.avgMax, min: d.avgMin, rain: d.avgRain, wind: st.wind ?? null }; };
     const wDist = (a, b) => Math.abs(a.max - b.max) * .4 + Math.abs(a.min - b.min) * .3 + Math.abs(a.now - b.now) * .3
       + ((a.rain >= 50) !== (b.rain >= 50) ? 3 : Math.abs(a.rain - b.rain) / 40) + (a.wind != null && b.wind != null ? Math.abs(a.wind - b.wind) * .15 : 0);
     function bestRef(w) {
-      const sim = wlog.filter(e => !(e.date === getLocalIsoDate(0) && e.cityId === selectedCityId))
+      const cur = curEntry(w);
+      const sim = wlog.filter(e => !cur || e.id !== cur.id)
         .filter(e => e.w && Math.abs(w.now - e.w.now) <= 3)
         .sort((a, b) => Math.abs(w.now - a.w.now) - Math.abs(w.now - b.w.now) || wDist(w, a.w) - wDist(w, b.w));
         if (!sim.length) return null;
@@ -1218,37 +1222,38 @@
     }
     function hTog(k, id) { const n = wardrobe.find(w => w.id === id)?.name; if (!n) return; const a = hPick[k], i = a.indexOf(n); i < 0 ? a.push(n) : a.splice(i, 1); renderHanger(); }
     function hNew(k) {
-      const n = (prompt('Название вещи') || '').trim(); if (!n) return;
+      const n = (prompt('Item name') || '').trim(); if (!n) return;
       wardrobe.push({ id: 'w' + Date.now(), name: n, cat: k }); save('atmo_wardrobe', wardrobe); hPick[k].push(n); renderHanger();
     }
     function hFeelSet(k) { hFeel = k; renderHanger(); }
     function hSave() {
       const date = getLocalIsoDate(0);
-      wlog = wlog.filter(e => !(e.date === date && e.cityId === selectedCityId));
-      wlog.push({ id: 'l' + Date.now(), date, cityId: selectedCityId, items: JSON.parse(JSON.stringify(hPick)), feel: hFeel, w: wSnap(weatherMap[selectedCityId]) });
-      wlog.sort((a, b) => b.date.localeCompare(a.date)); save('atmo_log', wlog); renderHanger();
+      const w = wSnap(weatherMap[selectedCityId]), cur = curEntry(w);
+      wlog = wlog.filter(e => !cur || e.id !== cur.id);
+      wlog.push({ id: 'l' + Date.now(), date, cityId: selectedCityId, items: JSON.parse(JSON.stringify(hPick)), feel: hFeel, w });
+      wlog.sort((a, b) => b.date.localeCompare(a.date) || String(b.id).localeCompare(String(a.id))); save('atmo_log', wlog); renderHanger();
     }
     function renderHanger() {
-      const city = CITIES.find(c => c.id === selectedCityId), w = wSnap(weatherMap[city.id]), ref = bestRef(w), td = todayEntry();
-      const key = city.id + getLocalIsoDate(0);
+      const city = CITIES.find(c => c.id === selectedCityId), w = wSnap(weatherMap[city.id]), ref = bestRef(w), td = curEntry(w);
+      const key = city.id + getLocalIsoDate(0) + (td ? td.id : 'new');
       if (hInit !== key) { hInit = key; hPick = td ? JSON.parse(JSON.stringify(td.items)) : { head: [], top: [], bottom: [], shoes: [] }; hFeel = td ? td.feel : null; }
       const any = SLOTS.some(s => hPick[s[0]].length);
       const norm = o => JSON.stringify(SLOTS.map(s => [...(o[s[0]] || [])].sort()));
       const saved = !!td && td.feel === hFeel && norm(td.items) === norm(hPick);
       document.getElementById('hangerView').innerHTML = `
-        <div class="section-head"><h2 class="section-title">Вешалка</h2><span class="section-badge">${esc(city.name)}</span></div>
+        <div class="section-head"><h2 class="section-title">Hanger</h2><span class="section-badge">${esc(city.name)}</span></div>
         <div class="hg-head">
-          <div class="hg-t"><small>Сегодня</small><b>${formatSignedTemp(w.now)}</b><span>Ветер ${fmtWind(w.wind)}</span></div>
-          <div class="hg-t">${ref ? `<small>${formatShortDate(ref.date)}</small><b>${formatSignedTemp(ref.w.now)}</b><span>Ветер ${fmtWind(ref.w.wind)}</span>` : '<small>Раньше</small><b>—</b><span>Нет данных</span>'}</div>
+          <div class="hg-t"><small>Now</small><b>${formatSignedTemp(w.now)}</b><span>Wind ${fmtWind(w.wind)}</span></div>
+          <div class="hg-t">${ref ? `<small>${formatShortDate(ref.date)}</small><b>${formatSignedTemp(ref.w.now)}</b><span>Wind ${fmtWind(ref.w.wind)}</span>` : '<small>Earlier</small><b>—</b><span>No data</span>'}</div>
         </div>
         <div class="fig-card">${figure(ref && ref.items, ref ? FEEL_COLOR[ref.feel] : '')}
-          <small>${ref ? `<i class="fdot" style="--b:${FEEL_COLOR[ref.feel]}"></i>${FEEL[ref.feel]} · как ${formatShortDate(ref.date)}` : 'Для такой погоды записей пока нет'}</small></div>
+          <small>${ref ? `<i class="fdot" style="--b:${FEEL_COLOR[ref.feel]}"></i>${FEEL[ref.feel]} · as on ${formatShortDate(ref.date)}` : 'No entries for this weather yet'}</small></div>
         ${SLOTS.map(([k, name]) => `<div class="hg-row">
           <div class="hg-cell"><small>${name}</small><div class="tags">${wardrobe.filter(x => x.cat === k).map(x => `<button class="tag sel ${hPick[k].includes(x.name) ? 'on' : ''}" onclick="hTog('${k}','${x.id}')">${esc(x.name)}</button>`).join('')}<button class="tag sel" onclick="hNew('${k}')">＋</button></div></div>
           <div class="hg-cell ${ref ? 'old' : ''}" ${ref ? `style="--b:${FEEL_COLOR[ref.feel]}"` : ''}><small>${name}</small><div class="v">${ref && ref.items[k].length ? ref.items[k].map(esc).join(', ') : '—'}</div></div></div>`).join('')}
-        <div class="set-h" style="margin-top:14px">Как вы себя чувствовали сегодня?</div>
+        <div class="set-h" style="margin-top:14px">How do you feel right now?</div>
         <div class="feels">${Object.keys(FEEL).map(k => `<button class="feel ${hFeel === k ? 'on' : ''}" style="--b:${FEEL_COLOR[k]}" onclick="hFeelSet('${k}')"><i class="fdot"></i>${FEEL[k]}</button>`).join('')}</div>
-        <button class="set-btn big ${saved ? 'saved' : ''}" onclick="hSave()" ${any && hFeel && !saved ? '' : 'disabled'}>${saved ? 'Записано ✓' : td ? 'Обновить запись' : 'Сохранить'}</button>`;
+        <button class="set-btn big ${saved ? 'saved' : ''}" onclick="hSave()" ${any && hFeel && !saved ? '' : 'disabled'}>${saved ? 'Saved ✓' : td ? 'Update entry' : 'Save'}</button>`;
     }
     const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1324,6 +1329,25 @@
       return rounded + '°';
     }
 
+    function dayChart(st, city) {
+      const d0 = st.days[0];
+      const t = (st.dayTemps && st.dayTemps.length >= 24) ? st.dayTemps : Array.from({ length: 24 }, (_, h) => d0.avgMin + (d0.avgMax - d0.avgMin) * (0.5 + 0.5 * Math.sin(((h - 9) / 24) * 2 * Math.PI)));
+      const lo = Math.min(...t), hi = Math.max(...t), span = Math.max(hi - lo, 2);
+      const X = h => 6 + (h / 23) * 188, Y = v => 16 + (1 - (v - lo) / span) * 56;
+      const pts = t.map((v, h) => [X(h), Y(v)]);
+      let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+      for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], cx = (x0 + x1) / 2; d += ` C ${cx.toFixed(1)} ${y0.toFixed(1)}, ${cx.toFixed(1)} ${y1.toFixed(1)}, ${x1.toFixed(1)} ${y1.toFixed(1)}`; }
+      const nowH = Math.min(23, Math.max(0, getCityNowMinutes(city.utcOffset) / 60)), i0 = Math.floor(nowH), i1 = Math.min(23, i0 + 1);
+      const nx = X(nowH).toFixed(1), ny = Y(t[i0] + (t[i1] - t[i0]) * (nowH - i0)).toFixed(1);
+      return `<svg viewBox="0 0 200 90" width="100%" height="100%" preserveAspectRatio="none">
+        <defs><linearGradient id="atmoCurveGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${ACCENT}" stop-opacity="0.4"/><stop offset="100%" stop-color="${ACCENT}" stop-opacity="0"/></linearGradient>
+        <clipPath id="cvPast"><rect x="0" y="0" width="${nx}" height="90"/></clipPath><clipPath id="cvFut"><rect x="${nx}" y="0" width="200" height="90"/></clipPath></defs>
+        <path d="${d} L 194 90 L 6 90 Z" fill="url(#atmoCurveGrad)" clip-path="url(#cvPast)"/>
+        <path d="${d} L 194 90 L 6 90 Z" fill="url(#atmoCurveGrad)" opacity="0.3" clip-path="url(#cvFut)"/>
+        <path class="cv-draw" pathLength="1" d="${d}" fill="none" stroke="${ACCENT}" stroke-width="2.2" stroke-linecap="round" clip-path="url(#cvPast)"/>
+        <path d="${d}" fill="none" stroke="${ACCENT}" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4" opacity="0.6" clip-path="url(#cvFut)"/>
+        <circle cx="${nx}" cy="${ny}" r="6" fill="rgba(${ACCENT_RGB}, 0.35)"/><circle cx="${nx}" cy="${ny}" r="3.2" fill="#ffffff" stroke="${ACCENT}" stroke-width="1.5"/></svg>`;
+    }
     function isSnowy(st) { return st.currentNow <= 0.5; }
     function snowDay(d) { return d.avgMax <= 0.5; }
     function getWeatherSvg(rainProb, snowy = false) {
@@ -1361,10 +1385,10 @@
     }
 
     function getConditionTitle(rainProb, snowy = false) {
-      if (rainProb >= 60) return snowy ? 'Снег · Осадки' : 'Дождь · Осадки';
-      if (rainProb >= 35) return 'Преимущественно облачно';
-      if (rainProb >= 20) return 'Переменная облачность';
-      return 'Ясно · Малооблачно';
+      if (rainProb >= 60) return snowy ? 'Snow · Precipitation' : 'Rain · Precipitation';
+      if (rainProb >= 35) return 'Mostly cloudy';
+      if (rainProb >= 20) return 'Partly cloudy';
+      return 'Clear · Mostly sunny';
     }
 
     function computeSunTimes(lat, lon, utcOffsetHours, dayOffset = 0) {
@@ -1429,9 +1453,9 @@
       const m = Math.floor((totalSecs % 3600) / 60);
       const s = totalSecs % 60;
       if (h > 0) {
-        return `через ${h} ч ${String(m).padStart(2, '0')} мин ${String(s).padStart(2, '0')} с`;
+        return `in ${h} h ${String(m).padStart(2, '0')} min ${String(s).padStart(2, '0')} s`;
       }
-      return `через ${m} мин ${String(s).padStart(2, '0')} с`;
+      return `in ${m} min ${String(s).padStart(2, '0')} s`;
     }
 
     function getSunCountdowns(city, apiSunData) {
@@ -1467,15 +1491,15 @@
     }
 
     function getRainCountdown(city, rainTimeline, snowy = false) {
-      const W = snowy ? { go: 'Идёт снег', exp: 'Снег ожидается', no: 'снега', none: 'Без снега' } : { go: 'Идёт дождь', exp: 'Дождь ожидается', no: 'дождя', none: 'Без дождя' };
+      const W = snowy ? { go: 'Snowing', exp: 'Snow expected', no: 'snow', none: 'No snow' } : { go: 'Raining', exp: 'Rain expected', no: 'rain', none: 'No rain' };
       const nowMins = getCityNowMinutes(city.utcOffset);
       const currentHourIdx = Math.floor(nowMins / 60);
 
       if (!rainTimeline || rainTimeline.length === 0) {
         return {
-          title: 'Без осадков впереди',
-          shortLabel: 'Без осадков',
-          mainText: `В ближайшие 48 часов ${W.no} не ожидается`,
+          title: 'No precipitation ahead',
+          shortLabel: 'No precipitation',
+          mainText: `No ${W.no} expected in the next 48 hours`,
           active: false
         };
       }
@@ -1494,7 +1518,7 @@
         return {
           title: `${W.go} (${nowEntry.prob}%)`,
           shortLabel: `${W.go} (${nowEntry.prob}%)`,
-          mainText: `Прекратится ${formatCountdownDetailed(totalMinsToStop)} · ~${nowEntry.mm.toFixed(1)} мм/ч`,
+          mainText: `Ends ${formatCountdownDetailed(totalMinsToStop)} · ~${nowEntry.mm.toFixed(1)} mm/h`,
           active: true
         };
       }
@@ -1515,17 +1539,17 @@
         const targetHHMM = minsToHHMM(targetClockMins);
         const rainItem = rainTimeline[nextRainIdx];
         return {
-          title: `${W.exp} в ${targetHHMM}`,
-          shortLabel: `${W.exp} в ${targetHHMM}`,
-          mainText: `Начнется ${formatCountdownDetailed(totalMinsUntilRain)} · вероятность ${rainItem.prob}%`,
+          title: `${W.exp} at ${targetHHMM}`,
+          shortLabel: `${W.exp} at ${targetHHMM}`,
+          mainText: `Starts ${formatCountdownDetailed(totalMinsUntilRain)} · chance ${rainItem.prob}%`,
           active: true
         };
       }
 
       return {
-        title: 'Без осадков впереди',
-        shortLabel: `${W.none} (макс. ${maxProb48h}%)`,
-        mainText: `В ближайшие 48 ч ${W.no} не ожидается (макс. вер. ${maxProb48h}%)`,
+        title: 'No precipitation ahead',
+        shortLabel: `${W.none} (max ${maxProb48h}%)`,
+        mainText: `No ${W.no} expected in the next 48 h (max chance ${maxProb48h}%)`,
         active: false
       };
     }
@@ -1542,7 +1566,7 @@
     function formatShortDate(isoDate) {
       const parts = isoDate.split('-');
       const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-      const str = d.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'short' }).replace('.', '');
+      const str = d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' }).replace('.', '');
       return str.charAt(0).toUpperCase() + str.slice(1);
     }
 
@@ -1551,12 +1575,12 @@
       const absDiff = Math.abs(diff).toFixed(1);
       const yestStr = formatSignedTemp(yesterdayMax, 0);
       if (Math.abs(diff) < 0.4) {
-        return { text: `Как вчера (${yestStr})`, diffVal: 0 };
+        return { text: `Same as yesterday (${yestStr})`, diffVal: 0 };
       }
       if (diff > 0) {
-        return { text: `На ${absDiff}° теплее (${yestStr})`, diffVal: diff };
+        return { text: `${absDiff}° warmer (${yestStr})`, diffVal: diff };
       }
-      return { text: `На ${absDiff}° холоднее (${yestStr})`, diffVal: diff };
+      return { text: `${absDiff}° colder (${yestStr})`, diffVal: diff };
     }
 
     function buildSeedWeatherForCity(city) {
@@ -1598,7 +1622,7 @@
         };
       });
       const tl = (om.rainTimeline || []).map((o, i) => { const w = wa?.timeline?.[i]; return { prob: Math.round(mean(o.prob, w?.prob)), mm: mean(o.mm, w?.mm) }; });
-      return { city, wind: mean(om.wind, wa?.wind), currentNow: mean(om.currentTemp, wa?.currentTemp) ?? days[0].avgMax, yesterdayAvg: om.yesterdayMax, days, rainTimeline: tl, apiSunData: om.apiSunData || null };
+      return { city, wind: mean(om.wind, wa?.wind), dayTemps: om.dayTemps ? om.dayTemps.map((t, i) => mean(t, wa?.dayTemps?.[i])) : null, currentNow: mean(om.currentTemp, wa?.currentTemp) ?? days[0].avgMax, yesterdayAvg: om.yesterdayMax, days, rainTimeline: tl, apiSunData: om.apiSunData || null };
     }
     const rawMap = {};
     function rebuild(city) { const r = rawMap[city.id]; weatherMap[city.id] = assembleCityRecord(city, r.om, r.wa || null); }
@@ -1613,7 +1637,7 @@
     async function fetchBatchOpenMeteo(cityBatch) {
       const lats = cityBatch.map(c => c.lat).join(',');
       const lons = cityBatch.map(c => c.lon).join(',');
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,precipitation,wind_speed_10m&wind_speed_unit=ms&hourly=precipitation_probability,precipitation&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&past_days=1&forecast_days=3`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,precipitation,wind_speed_10m&wind_speed_unit=ms&hourly=precipitation_probability,precipitation,temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&past_days=1&forecast_days=3`;
 
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 5000);
@@ -1651,6 +1675,7 @@
         const om = {
           currentTemp: item.current?.temperature_2m,
           wind: item.current?.wind_speed_10m,
+          dayTemps: item.hourly?.temperature_2m ? item.hourly.temperature_2m.slice(24, 48) : null,
           yesterdayMax: d.temperature_2m_max[0],
           dates: [d.time[1], d.time[2], d.time[3]],
           max: [d.temperature_2m_max[1], d.temperature_2m_max[2], d.temperature_2m_max[3]],
@@ -1736,40 +1761,40 @@
         <!-- Hero Card -->
         <section class="hero-card">
           <div class="hero-clouds-bg"></div>
-          ${skyHTML(sun.isSunriseNext, (rainInfo.title.startsWith('Идёт') || d0.avgRain >= 60) ? (isSnowy(state) ? 'snow' : 'rain') : d0.avgRain >= 20 ? 'cloud' : 'clear')}
+          ${skyHTML(sun.isSunriseNext, (/^(Raining|Snowing)/.test(rainInfo.title) || d0.avgRain >= 60) ? (isSnowy(state) ? 'snow' : 'rain') : d0.avgRain >= 20 ? 'cloud' : 'clear')}
           <div class="hero-top">
             <div class="hero-degree">${formatHeroNumber(state.currentNow)}</div>
             <div class="hero-condition">${getConditionTitle(d0.avgRain, isSnowy(state))}</div>
             <div class="hero-hl-line">
-              <span>Днем:${formatSignedTemp(d0.avgMax)}</span>
-              <span>Ночью:${formatSignedTemp(d0.avgMin)}</span>
-              <span>· ${isSnowy(state) ? 'Снег' : 'Дождь'} ${d0.avgRain}%</span>
-              ${state.wind != null ? `<span>· Ветер ${fmtWind(state.wind)}</span>` : ''}
+              <span>Day: ${formatSignedTemp(d0.avgMax)}</span>
+              <span>Night: ${formatSignedTemp(d0.avgMin)}</span>
+              <span>· ${isSnowy(state) ? 'Snow' : 'Rain'} ${d0.avgRain}%</span>
+              ${state.wind != null ? `<span>· Wind ${fmtWind(state.wind)}</span>` : ''}
             </div>
             <div class="hero-diff-pill">${d0.comparison.text}</div>
           </div>
 
           <div class="hero-strip">
             <div class="strip-item active">
-              <span class="strip-label">Сейчас</span>
+              <span class="strip-label">Now</span>
               <div class="strip-svg">${getWeatherSvg(d0.avgRain, isSnowy(state))}</div>
               <span class="strip-t">${formatPlainTemp(state.currentNow)}</span>
               <span class="strip-p">${d0.avgRain}%</span>
             </div>
             <div class="strip-item">
-              <span class="strip-label">Сегодня</span>
+              <span class="strip-label">Today</span>
               <div class="strip-svg">${getWeatherSvg(d0.avgRain, snowDay(d0))}</div>
               <span class="strip-t">${formatSignedTemp(d0.avgMax)}</span>
               <span class="strip-p">${d0.avgRain}%</span>
             </div>
             <div class="strip-item">
-              <span class="strip-label">Завтра</span>
+              <span class="strip-label">Tomorrow</span>
               <div class="strip-svg">${getWeatherSvg(d1.avgRain, snowDay(d1))}</div>
               <span class="strip-t">${formatSignedTemp(d1.avgMax)}</span>
               <span class="strip-p">${d1.avgRain}%</span>
             </div>
             <div class="strip-item">
-              <span class="strip-label">Послезав.</span>
+              <span class="strip-label">Day after</span>
               <div class="strip-svg">${getWeatherSvg(d2.avgRain, snowDay(d2))}</div>
               <span class="strip-t">${formatSignedTemp(d2.avgMax)}</span>
               <span class="strip-p">${d2.avgRain}%</span>
@@ -1779,30 +1804,19 @@
 
         <!-- Atmo Details Section -->
         <div class="section-head">
-          <h2 class="section-title">Atmo · Детали</h2>
+          <h2 class="section-title">Atmo · Details</h2>
           <span class="section-badge">${lastUpdatedLabel}</span>
         </div>
 
         <!-- Curve Card -->
         <div class="curve-card">
           <div class="curve-info">
-            <div class="curve-caption">Средняя сегодня</div>
+            <div class="curve-caption">Today · high / low</div>
             <div class="curve-temp">${formatSignedTemp(d0.avgMax)}</div>
-            <div class="curve-sub">${srcLine(d0)}</div>
+            <div class="curve-sub">Low ${formatSignedTemp(d0.avgMin)} · ${srcLine(d0)}</div>
           </div>
           <div class="curve-graphic">
-            <svg viewBox="0 0 200 90" width="100%" height="100%" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="atmoCurveGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="${ACCENT}" stop-opacity="0.4"/>
-                  <stop offset="100%" stop-color="${ACCENT}" stop-opacity="0.0"/>
-                </linearGradient>
-              </defs>
-              <path d="M 5 78 C 45 76, 68 44, 108 42 C 138 41, 165 36, 198 18 L 198 90 L 5 90 Z" fill="url(#atmoCurveGrad)"/>
-              <path class="curve-line" d="M 5 78 C 45 76, 68 44, 108 42 C 138 41, 165 36, 198 18" fill="none" stroke="${ACCENT}" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="146" cy="37" r="6" fill="rgba(${ACCENT_RGB}, 0.35)"/>
-              <circle cx="146" cy="37" r="3.2" fill="#ffffff" stroke="${ACCENT}" stroke-width="1.5"/>
-            </svg>
+            ${dayChart(state, activeCity)}
           </div>
         </div>
 
@@ -1821,8 +1835,8 @@
                 </svg>
               </span>
               <div class="detail-text-group">
-                <span class="detail-title">Рассвет · ${sun.sunriseTime}</span>
-                <span class="detail-sub">${sun.isSunriseNext ? 'Ближайшее событие' : 'Следующий восход'}</span>
+                <span class="detail-title">Sunrise · ${sun.sunriseTime}</span>
+                <span class="detail-sub">${sun.isSunriseNext ? 'Next event' : 'Next sunrise'}</span>
               </div>
             </div>
             <div class="detail-right" id="activeSunriseTimer">${sun.sunriseCountdown}</div>
@@ -1840,8 +1854,8 @@
                 </svg>
               </span>
               <div class="detail-text-group">
-                <span class="detail-title">Закат · ${sun.sunsetTime}</span>
-                <span class="detail-sub">${!sun.isSunriseNext ? 'Ближайшее событие' : 'Следующий заход'}</span>
+                <span class="detail-title">Sunset · ${sun.sunsetTime}</span>
+                <span class="detail-sub">${!sun.isSunriseNext ? 'Next event' : 'Next sunset'}</span>
               </div>
             </div>
             <div class="detail-right" id="activeSunsetTimer">${sun.sunsetCountdown}</div>
@@ -1883,15 +1897,15 @@
 
       // Render City Directory List below (NO emoji stickers, clean typography)
       const titlesMap = {
-        fav: 'Избранные города ★',
-        ru: 'Крупные города России',
-        world: 'Столицы крупных стран',
-        all: 'Все города мира'
+        fav: 'Favorite cities ★',
+        ru: 'Major cities of Russia',
+        world: 'Capitals of major countries',
+        all: 'All cities worldwide'
       };
       document.getElementById('listSectionTitle').textContent = searchQuery
-        ? `Результаты поиска`
-        : (titlesMap[currentFilter] || 'Города');
-      document.getElementById('listCountBadge').textContent = `${filtered.length} из ${CITIES.length}`;
+        ? `Search results`
+        : (titlesMap[currentFilter] || 'Cities');
+      document.getElementById('listCountBadge').textContent = `${filtered.length} of ${CITIES.length}`;
 
       const listEl = document.getElementById('cityListContainer');
       listEl.innerHTML = filtered.map(c => {
@@ -1906,18 +1920,18 @@
           <article class="city-item ${isSel ? 'selected' : ''}" onclick="selectCity('${c.id}', true)">
             <div class="city-item-left">
               <div class="city-item-header">
-                <button class="star-toggle ${isFav ? 'starred' : ''} ${popId === c.id ? 'pop' : ''}" onclick="toggleFavorite(event, '${c.id}')" title="Избранное">
+                <button class="star-toggle ${isFav ? 'starred' : ''} ${popId === c.id ? 'pop' : ''}" onclick="toggleFavorite(event, '${c.id}')" title="Favorite">
                   ${isFav ? '★' : '☆'}
                 </button>
                 <span class="city-item-name">${c.name}</span>
               </div>
               <div class="city-item-meta">
-                ${c.country} · ${isSnowy(st) ? 'Снег' : 'Дождь'} ${cDay0.avgRain}% · ${cDay0.comparison.text}
+                ${c.country} · ${isSnowy(st) ? 'Snow' : 'Rain'} ${cDay0.avgRain}% · ${cDay0.comparison.text}
               </div>
               <div class="city-item-sun">
-                <span>Восход ${cSun.sunriseTime}</span>
+                <span>Sunrise ${cSun.sunriseTime}</span>
                 <span>·</span>
-                <span>Закат ${cSun.sunsetTime}</span>
+                <span>Sunset ${cSun.sunsetTime}</span>
                 <span>·</span>
                 <span>${cRain.shortLabel}</span>
               </div>
@@ -1949,7 +1963,7 @@
       const now = new Date();
       const clockEl = document.getElementById('liveClock');
       if (clockEl) {
-        clockEl.textContent = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        clockEl.textContent = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       }
 
       const activeCity = CITIES.find(c => c.id === selectedCityId) || CITIES[0];
@@ -1979,11 +1993,11 @@
           fetchBatchOpenMeteo(batch2)
         ]);
         favorites.forEach(id => { const c = CITIES.find(x => x.id === id); if (c) fetchWa(c); });
-        const timeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-        lastUpdatedLabel = `Актуально на ${timeStr} · 38 городов`;
+        const timeStr = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        lastUpdatedLabel = `Updated at ${timeStr} · 38 cities`;
         render();
       } catch (e) {
-        lastUpdatedLabel = 'Нет связи · показан кэш';
+        lastUpdatedLabel = 'Offline · showing cached data';
         render();
       }
     }
