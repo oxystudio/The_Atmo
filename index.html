@@ -866,6 +866,10 @@
     .cv-draw{stroke-dasharray:1;stroke-dashoffset:0}
     .enter .cv-draw{animation:drawN 1.1s ease-out .4s both}
     @keyframes drawN{from{stroke-dashoffset:1}}
+    .fdots{display:flex;gap:6px;margin-top:8px}
+    .fd{width:20px;height:20px;border-radius:50%;background:var(--b);border:2px solid transparent;opacity:.5;cursor:pointer;padding:0}
+    .fd.on{opacity:1;border-color:#fff}
+    .hg-cell small.fl{display:block;margin-top:6px}
     .hico{display:block;width:30px;height:20px;background:currentColor;-webkit-mask:url(data:image/png;base64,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) center/contain no-repeat;mask:url(data:image/png;base64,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) center/contain no-repeat}
     #hangerView[hidden]{display:none}
     .hg-head{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
@@ -1194,66 +1198,81 @@
     }
 
     /* ---- Вешалка: отдельный раздел ---- */
-    let hPick = { head: [], top: [], bottom: [], shoes: [] }, hFeel = null, hInit = '';
+    let hPick = { head: [], top: [], bottom: [], shoes: [] }, hFeels = {}, hInit = '';
     const fmtWind = v => v == null ? '—' : v.toFixed(1) + ' m/s';
     const RANK = { ok: 0, warm: 1, cool: 2, hot: 3, cold: 4 };
     const curEntry = w => wlog.filter(e => e.date === getLocalIsoDate(0) && e.cityId === selectedCityId && e.w && Math.abs(e.w.now - w.now) <= 1.5).sort((a, b) => Math.abs(a.w.now - w.now) - Math.abs(b.w.now - w.now))[0];
     const wSnap = st => { const d = st.days[0]; return { now: st.currentNow, max: d.avgMax, min: d.avgMin, rain: d.avgRain, wind: st.wind ?? null }; };
     const wDist = (a, b) => Math.abs(a.max - b.max) * .4 + Math.abs(a.min - b.min) * .3 + Math.abs(a.now - b.now) * .3
       + ((a.rain >= 50) !== (b.rain >= 50) ? 3 : Math.abs(a.rain - b.rain) / 40) + (a.wind != null && b.wind != null ? Math.abs(a.wind - b.wind) * .15 : 0);
-    function bestRef(w) {
-      const cur = curEntry(w);
-      const sim = wlog.filter(e => !cur || e.id !== cur.id)
-        .filter(e => e.w && Math.abs(w.now - e.w.now) <= 3)
+    const slotFeel = (e, k) => (e.feels && e.feels[k]) || e.feel || null;
+    // для каждой части отдельно: ближайшая температура (до 3°), из равных — самая комфортная оценка этой части
+    function bestRefs(w) {
+      const cur = curEntry(w), out = {};
+      const sim = wlog.filter(e => (!cur || e.id !== cur.id) && e.w && Math.abs(w.now - e.w.now) <= 3)
         .sort((a, b) => Math.abs(w.now - a.w.now) - Math.abs(w.now - b.w.now) || wDist(w, a.w) - wDist(w, b.w));
-        if (!sim.length) return null;
-      // сначала самая близкая температура, потом из записей этой температуры — самая комфортная
-      const grp = sim.filter(e => Math.abs(e.w.now - sim[0].w.now) <= 0.5);
-      return grp.reduce((b, e) => RANK[e.feel] < RANK[b.feel] ? e : b);
+      SLOTS.forEach(([k]) => {
+        const c = sim.filter(e => e.items && e.items[k] && e.items[k].length && slotFeel(e, k));
+        if (!c.length) return;
+        const grp = c.filter(e => Math.abs(e.w.now - c[0].w.now) <= 0.5);
+        const e = grp.reduce((b, x) => RANK[slotFeel(x, k)] < RANK[slotFeel(b, k)] ? x : b);
+        out[k] = { items: e.items[k], feel: slotFeel(e, k), date: e.date, now: e.w.now, wind: e.w.wind, ts: Math.abs(w.now - e.w.now) };
+      });
+      return out;
     }
-    function figure(it, col) {
-      const has = k => it && it[k] && it[k].length, f = `fill="${col}"`;
+    function figure(refs) {
+      const has = k => !!refs[k], f = k => `fill="${has(k) ? FEEL_COLOR[refs[k].feel] : ''}"`;
       return `<svg viewBox="0 0 120 215" class="fig"><g fill="#2c2c34"><circle cx="60" cy="26" r="14"/><rect x="54" y="36" width="12" height="14" rx="4"/><rect x="42" y="48" width="36" height="84" rx="12"/><path d="M52 190v20h-14q-2-12 8-20zM68 190v20h14q2-12-8-20z"/></g>
         <g stroke="#2c2c34" stroke-linecap="round" fill="none"><path d="M40 56 29 116M80 56 91 116" stroke-width="12"/><path d="M52 130 50 196M68 130 70 196" stroke-width="17"/></g>
-        ${has('top') ? `<path ${f} d="M44 48 33 53 23 112 34 115 42 76V130H78V76L86 115 97 112 87 53 76 48Q60 58 44 48Z"/>` : ''}
-        ${has('bottom') ? `<path ${f} d="M42 126H78L82 198H66L60 150 54 198H38Z"/>` : ''}
-        ${has('shoes') ? `<path ${f} d="M36 200H56L58 212H32Q31 205 36 200ZM64 200H84Q89 205 88 212H62Z"/>` : ''}
-        ${has('head') ? `<path ${f} d="M44 25A16 16 0 0 1 76 25V30H44Z"/><rect ${f} x="42" y="28" width="36" height="6" rx="3"/>` : ''}</svg>`;
+        ${has('top') ? `<path ${f('top')} d="M44 48 33 53 23 112 34 115 42 76V130H78V76L86 115 97 112 87 53 76 48Q60 58 44 48Z"/>` : ''}
+        ${has('bottom') ? `<path ${f('bottom')} d="M42 126H78L82 198H66L60 150 54 198H38Z"/>` : ''}
+        ${has('shoes') ? `<path ${f('shoes')} d="M36 200H56L58 212H32Q31 205 36 200ZM64 200H84Q89 205 88 212H62Z"/>` : ''}
+        ${has('head') ? `<path ${f('head')} d="M44 25A16 16 0 0 1 76 25V30H44Z"/><rect ${f('head')} x="42" y="28" width="36" height="6" rx="3"/>` : ''}</svg>`;
     }
-    function hTog(k, id) { const n = wardrobe.find(w => w.id === id)?.name; if (!n) return; const a = hPick[k], i = a.indexOf(n); i < 0 ? a.push(n) : a.splice(i, 1); renderHanger(); }
+    function hTog(k, id) {
+      const n = wardrobe.find(w => w.id === id)?.name; if (!n) return;
+      const a = hPick[k], i = a.indexOf(n); i < 0 ? a.push(n) : a.splice(i, 1);
+      if (!a.length) delete hFeels[k];
+      renderHanger();
+    }
     function hNew(k) {
       const n = (prompt('Item name') || '').trim(); if (!n) return;
       wardrobe.push({ id: 'w' + Date.now(), name: n, cat: k }); save('atmo_wardrobe', wardrobe); hPick[k].push(n); renderHanger();
     }
-    function hFeelSet(k) { hFeel = k; renderHanger(); }
+    function hFeelSet(k, f) { hFeels[k] = f; renderHanger(); }
     function hSave() {
-      const date = getLocalIsoDate(0);
+      const date = getLocalIsoDate(0), feels = {};
+      SLOTS.forEach(([k]) => { if (hPick[k].length) feels[k] = hFeels[k]; });
       const w = wSnap(weatherMap[selectedCityId]), cur = curEntry(w);
       wlog = wlog.filter(e => !cur || e.id !== cur.id);
-      wlog.push({ id: 'l' + Date.now(), date, cityId: selectedCityId, items: JSON.parse(JSON.stringify(hPick)), feel: hFeel, w });
-      wlog.sort((a, b) => b.date.localeCompare(a.date) || String(b.id).localeCompare(String(a.id))); save('atmo_log', wlog); renderHanger();
+      wlog.push({ id: 'l' + Date.now(), date, cityId: selectedCityId, items: JSON.parse(JSON.stringify(hPick)), feels, w });
+      wlog.sort((a, b) => b.date.localeCompare(a.date) || String(b.id).localeCompare(String(a.id)));
+      save('atmo_log', wlog); renderHanger();
     }
     function renderHanger() {
-      const city = CITIES.find(c => c.id === selectedCityId), w = wSnap(weatherMap[city.id]), ref = bestRef(w), td = curEntry(w);
+      const city = CITIES.find(c => c.id === selectedCityId), w = wSnap(weatherMap[city.id]), refs = bestRefs(w), td = curEntry(w);
       const key = city.id + getLocalIsoDate(0) + (td ? td.id : 'new');
-      if (hInit !== key) { hInit = key; hPick = td ? JSON.parse(JSON.stringify(td.items)) : { head: [], top: [], bottom: [], shoes: [] }; hFeel = td ? td.feel : null; }
-      const any = SLOTS.some(s => hPick[s[0]].length);
-      const norm = o => JSON.stringify(SLOTS.map(s => [...(o[s[0]] || [])].sort()));
-      const saved = !!td && td.feel === hFeel && norm(td.items) === norm(hPick);
+      if (hInit !== key) {
+        hInit = key; hPick = td ? JSON.parse(JSON.stringify(td.items)) : { head: [], top: [], bottom: [], shoes: [] }; hFeels = {};
+        if (td) SLOTS.forEach(([k]) => { if (hPick[k].length) hFeels[k] = slotFeel(td, k); });
+      }
+      const filled = SLOTS.filter(([k]) => hPick[k].length), ready = filled.length > 0 && filled.every(([k]) => hFeels[k]);
+      const sig = f => JSON.stringify(SLOTS.map(([k]) => [[...(f.items[k] || [])].sort(), (f.items[k] || []).length ? f.feel(k) || null : null]));
+      const saved = !!td && sig({ items: td.items, feel: k => slotFeel(td, k) }) === sig({ items: hPick, feel: k => hFeels[k] });
+      const list = Object.values(refs).sort((a, b) => a.ts - b.ts), near = list[0];
       document.getElementById('hangerView').innerHTML = `
         <div class="section-head"><h2 class="section-title">Hanger</h2><span class="section-badge">${esc(city.name)}</span></div>
         <div class="hg-head">
           <div class="hg-t"><small>Now</small><b>${formatSignedTemp(w.now)}</b><span>Wind ${fmtWind(w.wind)}</span></div>
-          <div class="hg-t">${ref ? `<small>${formatShortDate(ref.date)}</small><b>${formatSignedTemp(ref.w.now)}</b><span>Wind ${fmtWind(ref.w.wind)}</span>` : '<small>Earlier</small><b>—</b><span>No data</span>'}</div>
+          <div class="hg-t">${near ? `<small>${formatShortDate(near.date)}</small><b>${formatSignedTemp(near.now)}</b><span>Wind ${fmtWind(near.wind)}</span>` : '<small>Earlier</small><b>—</b><span>No data</span>'}</div>
         </div>
-        <div class="fig-card">${figure(ref && ref.items, ref ? FEEL_COLOR[ref.feel] : '')}
-          <small>${ref ? `<i class="fdot" style="--b:${FEEL_COLOR[ref.feel]}"></i>${FEEL[ref.feel]} · as on ${formatShortDate(ref.date)}` : 'No entries for this weather yet'}</small></div>
-        ${SLOTS.map(([k, name]) => `<div class="hg-row">
-          <div class="hg-cell"><small>${name}</small><div class="tags">${wardrobe.filter(x => x.cat === k).map(x => `<button class="tag sel ${hPick[k].includes(x.name) ? 'on' : ''}" onclick="hTog('${k}','${x.id}')">${esc(x.name)}</button>`).join('')}<button class="tag sel" onclick="hNew('${k}')">＋</button></div></div>
-          <div class="hg-cell ${ref ? 'old' : ''}" ${ref ? `style="--b:${FEEL_COLOR[ref.feel]}"` : ''}><small>${name}</small><div class="v">${ref && ref.items[k].length ? ref.items[k].map(esc).join(', ') : '—'}</div></div></div>`).join('')}
-        <div class="set-h" style="margin-top:14px">How do you feel right now?</div>
-        <div class="feels">${Object.keys(FEEL).map(k => `<button class="feel ${hFeel === k ? 'on' : ''}" style="--b:${FEEL_COLOR[k]}" onclick="hFeelSet('${k}')"><i class="fdot"></i>${FEEL[k]}</button>`).join('')}</div>
-        <button class="set-btn big ${saved ? 'saved' : ''}" onclick="hSave()" ${any && hFeel && !saved ? '' : 'disabled'}>${saved ? 'Saved ✓' : td ? 'Update entry' : 'Save'}</button>`;
+        <div class="fig-card">${figure(refs)}<small>${list.length ? 'Best match for this weather, item by item' : 'No entries for this weather yet'}</small></div>
+        ${SLOTS.map(([k, name]) => { const r = refs[k], sel = hFeels[k]; return `<div class="hg-row">
+          <div class="hg-cell"><small>${name}</small><div class="tags">${wardrobe.filter(x => x.cat === k).map(x => `<button class="tag sel ${hPick[k].includes(x.name) ? 'on' : ''}" onclick="hTog('${k}','${x.id}')">${esc(x.name)}</button>`).join('')}<button class="tag sel" onclick="hNew('${k}')">＋</button></div>
+            ${hPick[k].length ? `<div class="fdots">${Object.keys(FEEL).map(f => `<button class="fd ${sel === f ? 'on' : ''}" style="--b:${FEEL_COLOR[f]}" title="${FEEL[f]}" onclick="hFeelSet('${k}','${f}')"></button>`).join('')}</div><small class="fl">${sel ? FEEL[sel] : 'How does it feel?'}</small>` : ''}</div>
+          <div class="hg-cell ${r ? 'old' : ''}" ${r ? `style="--b:${FEEL_COLOR[r.feel]}"` : ''}><small>${name}</small><div class="v">${r ? r.items.map(esc).join(', ') : '—'}</div>${r ? `<small class="fl">${FEEL[r.feel]} · ${formatShortDate(r.date)} · ${formatSignedTemp(r.now)}</small>` : ''}</div></div>`; }).join('')}
+        <button class="set-btn big ${saved ? 'saved' : ''}" onclick="hSave()" ${ready && !saved ? '' : 'disabled'}>${saved ? 'Saved ✓' : td ? 'Update entry' : 'Save'}</button>
+        ${filled.length && !ready ? '<div class="set-note" style="margin-top:8px">Rate how each item felt to save.</div>' : ''}`;
     }
     const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
