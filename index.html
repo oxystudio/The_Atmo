@@ -828,6 +828,8 @@
     .k-snow .sky-moon{opacity:.4}
     .k-snow .sky-cloud{background:radial-gradient(ellipse at center,rgba(215,225,240,.38),transparent 70%)}
     .flake{position:absolute;top:-8px;border-radius:50%;background:#fff;opacity:.85;animation:snowfall linear infinite}
+    .is-day.k-fog{background:linear-gradient(180deg,rgba(180,192,208,.30) 0%,rgba(145,158,175,.14) 55%,transparent 85%)}
+    .k-fog .sky-cloud{background:radial-gradient(ellipse at center,rgba(205,214,228,.46),transparent 72%);filter:blur(12px)}
     @keyframes snowfall{0%{transform:translate(0,0)}50%{transform:translate(14px,170px)}100%{transform:translate(-6px,340px)}}
     @keyframes fall{to{transform:translateY(340px)}}
     @keyframes drift{to{transform:translateX(64px)}}
@@ -1996,66 +1998,194 @@
       const ctx = canvas.getContext('2d');
       let W = 0, H = 0, dpr = 1;
 
-      const target = { cloud: 0.9, rain: 0, snow: 0, night: 0.7, storm: 0, wind: 1 };
-      const cur = { cloud: 0.9, rain: 0, snow: 0, night: 0.7, storm: 0, wind: 1 };
+      const target = { cloud: 0.9, rain: 0, snow: 0, fog: 0, night: 0.7, dawn: 0, dusk: 0, storm: 0, wind: 1 };
+      const cur = { cloud: 0.9, rain: 0, snow: 0, fog: 0, night: 0.7, dawn: 0, dusk: 0, storm: 0, wind: 1 };
 
-      // Procedural soft volumetric cloud sprites
+      // Procedural soft volumetric cloud sprites (strictly inside bounds + radial edge mask -> zero stripes/clipping)
       const cloudSprites = [];
+      let crescentSprite = null;
+      let sunSprite = null;
+      let fogSprite = null;
+
       function createCloudSprite(seed, rBase, gBase, bBase, alphaScale = 1) {
-        const size = 280;
+        const size = 420;
+        const cx = size / 2, cy = size / 2;
         const c = document.createElement('canvas');
         c.width = size; c.height = size;
         const g = c.getContext('2d');
-        const puffs = 12;
+        const puffs = 14;
         for (let i = 0; i < puffs; i++) {
           const a = (i / puffs) * Math.PI * 2 + seed;
-          const dist = (i === 0 ? 0 : 26 + ((seed * 37 + i * 53) % 50));
-          const px = size / 2 + Math.cos(a) * dist * 1.22;
-          const py = size / 2 + Math.sin(a) * dist * 0.58;
-          const rad = 50 + ((seed * 19 + i * 29) % 54);
-          const grad = g.createRadialGradient(px, py - rad * 0.14, rad * 0.08, px, py, rad);
-          grad.addColorStop(0, `rgba(${rBase},${gBase},${bBase},${(0.24 * alphaScale).toFixed(3)})`);
-          grad.addColorStop(0.45, `rgba(${rBase - 14},${gBase - 12},${bBase - 6},${(0.12 * alphaScale).toFixed(3)})`);
-          grad.addColorStop(1, `rgba(${rBase - 25},${gBase - 22},${bBase - 15},0)`);
+          const dist = (i === 0 ? 0 : 18 + ((seed * 37 + i * 53) % 44));
+          const px = cx + Math.cos(a) * dist * 1.18;
+          const py = cy + Math.sin(a) * dist * 0.56;
+          const rad = 42 + ((seed * 19 + i * 29) % 36);
+          const grad = g.createRadialGradient(px, py - rad * 0.12, rad * 0.06, px, py, rad);
+          grad.addColorStop(0, `rgba(${rBase},${gBase},${bBase},${(0.22 * alphaScale).toFixed(3)})`);
+          grad.addColorStop(0.5, `rgba(${Math.max(0, rBase - 14)},${Math.max(0, gBase - 12)},${Math.max(0, bBase - 6)},${(0.10 * alphaScale).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${Math.max(0, rBase - 24)},${Math.max(0, gBase - 20)},${Math.max(0, bBase - 14)},0)`);
           g.fillStyle = grad;
           g.beginPath();
           g.arc(px, py, rad, 0, Math.PI * 2);
           g.fill();
         }
+        // Soft radial mask so edges always reach alpha 0 well inside canvas bounds
+        g.globalCompositeOperation = 'destination-in';
+        const mask = g.createRadialGradient(cx, cy, size * 0.14, cx, cy, size * 0.46);
+        mask.addColorStop(0, 'rgba(0,0,0,1)');
+        mask.addColorStop(0.7, 'rgba(0,0,0,0.85)');
+        mask.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = mask;
+        g.fillRect(0, 0, size, size);
+        g.globalCompositeOperation = 'source-over';
+        return c;
+      }
+
+      // Softly blurred warm-yellow crescent moon (works on all iOS Safari without ctx.filter)
+      function createBlurredCrescentSprite() {
+        const size = 240;
+        const cx = size / 2, cy = size / 2;
+
+        // Sharp crescent shape on temp canvas
+        const raw = document.createElement('canvas');
+        raw.width = size; raw.height = size;
+        const rg = raw.getContext('2d');
+        const rad = 28;
+        const bodyGrad = rg.createRadialGradient(cx - 6, cy - 6, 4, cx, cy, rad);
+        bodyGrad.addColorStop(0, 'rgba(255, 244, 196, 1)');
+        bodyGrad.addColorStop(0.65, 'rgba(248, 212, 118, 0.96)');
+        bodyGrad.addColorStop(1, 'rgba(235, 186, 84, 0.85)');
+        rg.fillStyle = bodyGrad;
+        rg.beginPath();
+        rg.arc(cx, cy, rad, 0, Math.PI * 2);
+        rg.fill();
+
+        // Carve crescent cutout
+        rg.globalCompositeOperation = 'destination-out';
+        rg.beginPath();
+        rg.arc(cx + 12, cy - 8, rad * 0.90, 0, Math.PI * 2);
+        rg.fill();
+        rg.globalCompositeOperation = 'source-over';
+
+        // Multi-pass soft blur + warm golden glow
+        const out = document.createElement('canvas');
+        out.width = size; out.height = size;
+        const og = out.getContext('2d');
+
+        // Deep soft golden halo
+        const halo = og.createRadialGradient(cx - 4, cy + 2, 6, cx, cy, size * 0.46);
+        halo.addColorStop(0, 'rgba(255, 224, 138, 0.34)');
+        halo.addColorStop(0.35, 'rgba(245, 198, 102, 0.14)');
+        halo.addColorStop(0.7, 'rgba(210, 165, 90, 0.04)');
+        halo.addColorStop(1, 'rgba(210, 165, 90, 0)');
+        og.fillStyle = halo;
+        og.fillRect(0, 0, size, size);
+
+        // Multi-ring soft blur of crescent
+        const rings = [
+          { r: 10, steps: 16, a: 0.035 },
+          { r: 6, steps: 14, a: 0.065 },
+          { r: 3, steps: 10, a: 0.11 },
+          { r: 1.4, steps: 8, a: 0.14 }
+        ];
+        rings.forEach(({ r, steps, a }) => {
+          og.globalAlpha = a;
+          for (let i = 0; i < steps; i++) {
+            const ang = (i / steps) * Math.PI * 2;
+            og.drawImage(raw, Math.cos(ang) * r, Math.sin(ang) * r);
+          }
+        });
+        og.globalAlpha = 0.42;
+        og.drawImage(raw, 0, 0);
+        og.globalAlpha = 1;
+        return out;
+      }
+
+      // Softly blurred sun disc with warm atmospheric bloom
+      function createBlurredSunSprite() {
+        const size = 300;
+        const cx = size / 2, cy = size / 2;
+        const c = document.createElement('canvas');
+        c.width = size; c.height = size;
+        const g = c.getContext('2d');
+
+        const outer = g.createRadialGradient(cx, cy, 8, cx, cy, size * 0.48);
+        outer.addColorStop(0, 'rgba(255, 248, 224, 0.92)');
+        outer.addColorStop(0.14, 'rgba(255, 236, 186, 0.68)');
+        outer.addColorStop(0.28, 'rgba(255, 218, 152, 0.32)');
+        outer.addColorStop(0.55, 'rgba(220, 208, 195, 0.10)');
+        outer.addColorStop(1, 'rgba(200, 210, 235, 0)');
+        g.fillStyle = outer;
+        g.fillRect(0, 0, size, size);
+        return c;
+      }
+
+      // Ultra-soft wide mist ribbon for fog
+      function createFogSprite() {
+        const w = 480, h = 220;
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const g = c.getContext('2d');
+        g.save();
+        g.translate(w / 2, h / 2);
+        g.scale(1, h / w);
+        const grad = g.createRadialGradient(0, 0, w * 0.04, 0, 0, w * 0.46);
+        grad.addColorStop(0, 'rgba(205, 216, 232, 0.34)');
+        grad.addColorStop(0.45, 'rgba(182, 196, 216, 0.16)');
+        grad.addColorStop(1, 'rgba(165, 180, 204, 0)');
+        g.fillStyle = grad;
+        g.beginPath();
+        g.arc(0, 0, w * 0.46, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
         return c;
       }
 
       function initSprites() {
         cloudSprites.length = 0;
-        cloudSprites.push(createCloudSprite(1.3, 124, 132, 152, 0.95)); // distant mist
-        cloudSprites.push(createCloudSprite(3.7, 96, 106, 126, 1.05));  // mid dense
-        cloudSprites.push(createCloudSprite(6.1, 152, 160, 178, 0.90)); // foreground wisps
-        cloudSprites.push(createCloudSprite(8.9, 78, 86, 106, 1.0));    // deep overcast
+        cloudSprites.push(createCloudSprite(1.3, 134, 144, 166, 0.92)); // distant mist
+        cloudSprites.push(createCloudSprite(3.7, 108, 118, 138, 1.0));  // mid dense
+        cloudSprites.push(createCloudSprite(6.1, 162, 170, 188, 0.86)); // foreground wisps
+        cloudSprites.push(createCloudSprite(8.9, 88, 98, 118, 0.95));   // deep overcast
+        crescentSprite = createBlurredCrescentSprite();
+        sunSprite = createBlurredSunSprite();
+        fogSprite = createFogSprite();
       }
 
       // 3-layer volumetric clouds (0: distant slow mist, 1: mid dense, 2: foreground fast wisps)
-      const clouds = Array.from({ length: 28 }, (_, i) => {
-        const layer = i < 8 ? 0 : (i < 20 ? 1 : 2);
-        const baseSpeed = layer === 0 ? 0.008 : (layer === 1 ? 0.017 : 0.030);
+      const clouds = Array.from({ length: 24 }, (_, i) => {
+        const layer = i < 7 ? 0 : (i < 17 ? 1 : 2);
+        const baseSpeed = layer === 0 ? 0.007 : (layer === 1 ? 0.015 : 0.026);
         return {
           layer,
-          x: Math.random() * 1.5 - 0.25,
+          x: Math.random() * 1.6 - 0.3,
           y: (layer === 0 ? 0.04 : layer === 1 ? 0.14 : 0.22) + Math.random() * 0.42 - 0.10,
-          scale: (layer === 0 ? 1.45 : layer === 1 ? 1.05 : 0.85) + Math.random() * 0.75,
+          scale: (layer === 0 ? 1.35 : layer === 1 ? 1.02 : 0.84) + Math.random() * 0.65,
           speed: baseSpeed * (0.75 + Math.random() * 0.55),
-          alpha: (layer === 0 ? 0.42 : layer === 1 ? 0.56 : 0.46) + Math.random() * 0.28,
+          alpha: (layer === 0 ? 0.38 : layer === 1 ? 0.50 : 0.42) + Math.random() * 0.24,
           sprite: layer === 0 ? 0 : (layer === 1 ? (i % 2 === 0 ? 1 : 3) : 2),
           phase: Math.random() * Math.PI * 2,
-          bobAmp: layer === 0 ? 4 : (layer === 1 ? 8 : 12)
+          bobAmp: layer === 0 ? 4 : (layer === 1 ? 7 : 11)
         };
       });
 
+      // Layered drifting fog ribbons
+      const fogBanks = Array.from({ length: 12 }, (_, i) => ({
+        x: Math.random() * 1.8 - 0.4,
+        y: 0.10 + (i / 12) * 0.78 + (Math.random() - 0.5) * 0.08,
+        scaleX: 1.3 + Math.random() * 1.2,
+        scaleY: 0.9 + Math.random() * 0.85,
+        speed: (0.006 + Math.random() * 0.012) * (i % 2 === 0 ? 1 : -0.65),
+        alpha: 0.42 + Math.random() * 0.36,
+        phase: Math.random() * Math.PI * 2
+      }));
+
       // High-altitude faint cirrus wisps for clear daytime skies
       const cirrus = Array.from({ length: 6 }, (_, i) => ({
-        x: Math.random() * 1.4 - 0.2,
+        x: Math.random() * 1.5 - 0.25,
         y: 0.06 + (i / 6) * 0.28 + Math.random() * 0.05,
-        scale: 1.2 + Math.random() * 0.9,
-        speed: 0.009 + Math.random() * 0.008,
+        scale: 1.15 + Math.random() * 0.8,
+        speed: 0.008 + Math.random() * 0.007,
         phase: Math.random() * Math.PI * 2
       }));
 
@@ -2078,8 +2208,8 @@
         const startX = fromLeft ? (0.05 + Math.random() * 0.55) * W : (0.45 + Math.random() * 0.50) * W;
         const startY = (0.03 + Math.random() * 0.26) * H;
         const angle = fromLeft
-          ? (0.34 + Math.random() * 0.34)          // diagonal down-right
-          : (Math.PI - 0.34 - Math.random() * 0.34); // diagonal down-left
+          ? (0.34 + Math.random() * 0.34)
+          : (Math.PI - 0.34 - Math.random() * 0.34);
         const speed = 520 + Math.random() * 420;
         meteors.push({
           x: startX,
@@ -2123,12 +2253,18 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      function setWeather(night, kind, rainProb, windMs) {
-        target.night = night ? 1 : 0;
-        target.cloud = kind === 'clear' ? 0.14 : (kind === 'cloud' ? 0.94 : 1.0);
-        target.rain = kind === 'rain' ? Math.max(0.55, Math.min(1, rainProb / 85)) : 0;
-        target.snow = kind === 'snow' ? Math.max(0.55, Math.min(1, rainProb / 80)) : 0;
-        target.storm = (kind === 'rain' && rainProb >= 75) ? 1 : 0;
+      function setWeather(timeState, kind, rainProb, windMs, isStorm = false) {
+        const ts = typeof timeState === 'object' && timeState !== null
+          ? timeState
+          : { night: timeState ? 1 : 0, dawn: 0, dusk: 0 };
+        target.night = ts.night ?? 0;
+        target.dawn = ts.dawn ?? 0;
+        target.dusk = ts.dusk ?? 0;
+        target.fog = kind === 'fog' ? 1 : 0;
+        target.cloud = kind === 'clear' ? 0.14 : (kind === 'fog' ? 0.48 : (kind === 'cloud' ? 0.90 : 0.96));
+        target.rain = kind === 'rain' ? Math.max(0.55, Math.min(1, (rainProb || 65) / 85)) : 0;
+        target.snow = kind === 'snow' ? Math.max(0.55, Math.min(1, (rainProb || 65) / 80)) : 0;
+        target.storm = (isStorm || (kind === 'rain' && rainProb >= 75)) ? 1 : 0;
         target.wind = Math.max(0.65, Math.min(2.6, (windMs || 3.5) / 3.8));
       }
 
@@ -2148,91 +2284,165 @@
 
         const tSec = now * 0.001;
         const mv = reduceMotion() ? 0 : 1;
+        const dayF = Math.max(0, 1 - cur.night);
+        const twilight = Math.min(1, cur.dawn + cur.dusk);
 
-        // 1. Atmospheric Dark Sky Gradient
+        // 1. Atmospheric Sky Gradient (clearly distinct Day vs Dawn vs Dusk vs Night, even in snow/rain/fog)
         const sky = ctx.createLinearGradient(0, 0, 0, H);
-        const rTop = Math.round(lerp(lerp(24, 34, cur.cloud), 13, cur.night));
-        const gTop = Math.round(lerp(lerp(36, 39, cur.cloud), 17, cur.night));
-        const bTop = Math.round(lerp(lerp(56, 50, cur.cloud), 34, cur.night));
-        const rMid = Math.round(lerp(lerp(18, 25, cur.cloud), 10, cur.night));
-        const gMid = Math.round(lerp(lerp(25, 28, cur.cloud), 14, cur.night));
-        const bMid = Math.round(lerp(lerp(38, 38, cur.cloud), 24, cur.night));
 
-        sky.addColorStop(0, `rgb(${rTop},${gTop},${bTop})`);
-        sky.addColorStop(0.42, `rgb(${rMid},${gMid},${bMid})`);
-        sky.addColorStop(1, '#06080d');
+        // Day sky is noticeably lighter than night, even under clouds/snow
+        const dayTopR = lerp(42, 54, cur.cloud * 0.8 + cur.fog * 0.2);
+        const dayTopG = lerp(66, 68, cur.cloud * 0.8 + cur.fog * 0.2);
+        const dayTopB = lerp(104, 88, cur.cloud * 0.8 + cur.fog * 0.2);
+
+        const dayMidR = lerp(28, 38, cur.cloud * 0.8 + cur.fog * 0.2);
+        const dayMidG = lerp(44, 48, cur.cloud * 0.8 + cur.fog * 0.2);
+        const dayMidB = lerp(70, 64, cur.cloud * 0.8 + cur.fog * 0.2);
+
+        const dayBotR = lerp(14, 20, cur.cloud * 0.6 + cur.fog * 0.4);
+        const dayBotG = lerp(20, 25, cur.cloud * 0.6 + cur.fog * 0.4);
+        const dayBotB = lerp(32, 36, cur.cloud * 0.6 + cur.fog * 0.4);
+
+        // Night sky is genuinely deep and dark, even under snow/rain
+        const nightTopR = lerp(8, 12, cur.cloud);
+        const nightTopG = lerp(11, 15, cur.cloud);
+        const nightTopB = lerp(24, 26, cur.cloud);
+
+        const nightMidR = lerp(6, 9, cur.cloud);
+        const nightMidG = lerp(9, 12, cur.cloud);
+        const nightMidB = lerp(18, 20, cur.cloud);
+
+        let rTop = lerp(dayTopR, nightTopR, cur.night);
+        let gTop = lerp(dayTopG, nightTopG, cur.night);
+        let bTop = lerp(dayTopB, nightTopB, cur.night);
+
+        let rMid = lerp(dayMidR, nightMidR, cur.night);
+        let gMid = lerp(dayMidG, nightMidG, cur.night);
+        let bMid = lerp(dayMidB, nightMidB, cur.night);
+
+        let rBot = lerp(dayBotR, 5, cur.night);
+        let gBot = lerp(dayBotG, 7, cur.night);
+        let bBot = lerp(dayBotB, 12, cur.night);
+
+        // Blend Dawn (warm rose-peach-gold morning sky) & Dusk (amber-coral-violet sunset sky)
+        if (cur.dawn > 0.02) {
+          const w = cur.dawn * (1 - cur.rain * 0.35);
+          rTop = lerp(rTop, 46, w * 0.65);
+          gTop = lerp(gTop, 44, w * 0.55);
+          bTop = lerp(bTop, 74, w * 0.55);
+          rMid = lerp(rMid, 98, w * 0.55);
+          gMid = lerp(gMid, 62, w * 0.55);
+          bMid = lerp(bMid, 68, w * 0.55);
+        }
+        if (cur.dusk > 0.02) {
+          const w = cur.dusk * (1 - cur.rain * 0.35);
+          rTop = lerp(rTop, 36, w * 0.7);
+          gTop = lerp(gTop, 26, w * 0.7);
+          bTop = lerp(bTop, 58, w * 0.7);
+          rMid = lerp(rMid, 108, w * 0.58);
+          gMid = lerp(gMid, 50, w * 0.58);
+          bMid = lerp(bMid, 54, w * 0.58);
+        }
+
+        sky.addColorStop(0, `rgb(${Math.round(rTop)},${Math.round(gTop)},${Math.round(bTop)})`);
+        sky.addColorStop(0.46, `rgb(${Math.round(rMid)},${Math.round(gMid)},${Math.round(bMid)})`);
+        sky.addColorStop(1, `rgb(${Math.round(rBot)},${Math.round(gBot)},${Math.round(bBot)})`);
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, W, H);
 
-        // 2. Celestial Layer (Night Stars + Shooting Stars + Breathing Moon | Clear Day Solar Bloom + Cirrus)
-        const clearFactor = Math.max(0, 1 - cur.cloud * 0.82);
+        // Dawn & Dusk atmospheric horizon glow
+        if (cur.dawn > 0.02) {
+          const dw = cur.dawn * (1 - cur.rain * 0.35);
+          const dg = ctx.createRadialGradient(W * 0.74, H * 0.34, 12, W * 0.74, H * 0.34, Math.max(W, H) * 0.68);
+          dg.addColorStop(0, `rgba(255, 206, 146, ${(0.34 * dw).toFixed(3)})`);
+          dg.addColorStop(0.38, `rgba(244, 148, 126, ${(0.18 * dw).toFixed(3)})`);
+          dg.addColorStop(1, 'rgba(244, 148, 126, 0)');
+          ctx.fillStyle = dg;
+          ctx.fillRect(0, 0, W, H);
+        }
+        if (cur.dusk > 0.02) {
+          const dw = cur.dusk * (1 - cur.rain * 0.35);
+          const dg = ctx.createRadialGradient(W * 0.26, H * 0.36, 12, W * 0.26, H * 0.36, Math.max(W, H) * 0.70);
+          dg.addColorStop(0, `rgba(255, 152, 92, ${(0.36 * dw).toFixed(3)})`);
+          dg.addColorStop(0.38, `rgba(186, 86, 118, ${(0.18 * dw).toFixed(3)})`);
+          dg.addColorStop(1, 'rgba(130, 62, 118, 0)');
+          ctx.fillStyle = dg;
+          ctx.fillRect(0, 0, W, H);
+        }
 
-        if (cur.night > 0.08 && clearFactor > 0.08) {
-          // Twinkling & slowly drifting starfield
-          for (let i = 0; i < stars.length; i++) {
-            const s = stars[i];
-            if (mv) {
-              s.x += s.drift * dt;
-              if (s.x > 1.02) s.x = -0.02;
+        // 2. Celestial Layer (Deep in background — visible even through snow/rain/clouds!)
+        const clearFactor = Math.max(0, 1 - cur.cloud * 0.82 - cur.fog * 0.65);
+
+        if (cur.night > 0.06) {
+          // Twinkling & slowly drifting starfield on clearer nights
+          if (clearFactor > 0.08) {
+            for (let i = 0; i < stars.length; i++) {
+              const s = stars[i];
+              if (mv) {
+                s.x += s.drift * dt;
+                if (s.x > 1.02) s.x = -0.02;
+              }
+              const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(tSec * s.speed * mv + s.phase));
+              ctx.fillStyle = `rgba(235,244,255,${(tw * cur.night * clearFactor * 0.88).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+              ctx.fill();
             }
-            const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(tSec * s.speed * mv + s.phase));
-            ctx.fillStyle = `rgba(235,244,255,${(tw * cur.night * clearFactor * 0.88).toFixed(3)})`;
-            ctx.beginPath();
-            ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
-            ctx.fill();
+            if (mv && cur.night > 0.35 && clearFactor > 0.25) {
+              nextMeteorTimer -= dt;
+              if (nextMeteorTimer <= 0) {
+                spawnMeteor();
+                nextMeteorTimer = 3.5 + Math.random() * 5.5;
+              }
+            }
           }
 
-          // Breathing moon atmospheric halo
-          const mx = W * 0.80, my = H * 0.12;
-          const pulse = 1 + 0.06 * Math.sin(tSec * 0.7 * mv);
-          const mRad = 124 * pulse;
-          const mg = ctx.createRadialGradient(mx, my, 4, mx, my, mRad);
-          mg.addColorStop(0, `rgba(225,236,255,${(0.34 * cur.night * clearFactor).toFixed(3)})`);
-          mg.addColorStop(0.35, `rgba(140,175,235,${(0.11 * cur.night * clearFactor).toFixed(3)})`);
-          mg.addColorStop(1, 'rgba(140,175,235,0)');
-          ctx.fillStyle = mg;
-          ctx.beginPath();
-          ctx.arc(mx, my, mRad, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Occasional Shooting Stars (every 3.5–9s when night is visible)
-          if (mv && cur.night > 0.35 && clearFactor > 0.25) {
-            nextMeteorTimer -= dt;
-            if (nextMeteorTimer <= 0) {
-              spawnMeteor();
-              nextMeteorTimer = 3.5 + Math.random() * 5.5;
-            }
+          // Softly blurred warm-yellow crescent moon deep in the night sky (stays softly visible during night snow/rain!)
+          if (crescentSprite) {
+            const mx = W * 0.79;
+            const my = H * 0.13;
+            const pulse = 1 + 0.03 * Math.sin(tSec * 0.65 * mv);
+            const mSize = 165 * pulse;
+            const veil = lerp(0.46, 0.96, clearFactor); // stays softly visible in depth during snowfall/rain!
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, cur.night * veil * (1 - cur.fog * 0.35));
+            ctx.drawImage(crescentSprite, mx - mSize / 2, my - mSize / 2, mSize, mSize);
+            ctx.restore();
           }
-        } else if (cur.night < 0.92 && clearFactor > 0.1) {
-          // Subtle breathing solar atmospheric bloom
-          const sx = W * 0.82, sy = H * 0.08;
-          const dayF = (1 - cur.night) * clearFactor;
-          const pulse = 1 + 0.08 * Math.sin(tSec * 0.55 * mv);
-          const sRad = 230 * pulse;
-          const sg = ctx.createRadialGradient(sx, sy, 6, sx, sy, sRad);
-          sg.addColorStop(0, `rgba(255,238,208,${(0.40 * dayF).toFixed(3)})`);
-          sg.addColorStop(0.34, `rgba(182,212,248,${(0.15 * dayF).toFixed(3)})`);
-          sg.addColorStop(1, 'rgba(182,212,248,0)');
-          ctx.fillStyle = sg;
-          ctx.beginPath();
-          ctx.arc(sx, sy, sRad, 0, Math.PI * 2);
-          ctx.fill();
+        }
 
-          // Very faint slow-drifting high-altitude cirrus wisps so clear days stay alive
-          ctx.save();
-          for (let i = 0; i < cirrus.length; i++) {
-            const c = cirrus[i];
-            if (mv) {
-              c.x += c.speed * cur.wind * dt;
-              if (c.x > 1.35) c.x = -0.35;
-            }
-            const sp = cloudSprites[2];
-            const cw = sp.width * c.scale * (W / 390) * 1.4;
-            const ch = sp.height * c.scale * (W / 390) * 0.32;
-            ctx.globalAlpha = 0.12 * dayF;
-            ctx.drawImage(sp, c.x * W - cw / 2, c.y * H + Math.sin(tSec * 0.25 * mv + c.phase) * 4, cw, ch);
+        if (dayF > 0.06 || twilight > 0.08) {
+          // Softly blurred sun disc deep in the morning/day/dawn/dusk sky (stays softly visible during day snow/rain!)
+          if (sunSprite) {
+            const sunPresence = Math.max(dayF, twilight * 0.85);
+            const sx = cur.dusk > cur.dawn ? lerp(W * 0.80, W * 0.24, cur.dusk) : W * 0.80;
+            const sy = lerp(H * 0.11, H * 0.28, twilight);
+            const pulse = 1 + 0.05 * Math.sin(tSec * 0.55 * mv);
+            const sSize = lerp(240, 290, clearFactor) * pulse;
+            const veil = lerp(0.42, 0.94, clearFactor); // blurred sun peeking softly through morning/day snow & clouds
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, sunPresence * veil * (1 - cur.fog * 0.30));
+            ctx.drawImage(sunSprite, sx - sSize / 2, sy - sSize / 2, sSize, sSize);
+            ctx.restore();
           }
-          ctx.restore();
+
+          // Very faint slow-drifting high-altitude cirrus wisps on clear days
+          if (clearFactor > 0.15 && dayF > 0.2) {
+            ctx.save();
+            for (let i = 0; i < cirrus.length; i++) {
+              const c = cirrus[i];
+              if (mv) {
+                c.x += c.speed * cur.wind * dt;
+                if (c.x > 1.38) c.x = -0.38;
+              }
+              const sp = cloudSprites[2];
+              const cw = sp.width * c.scale * (W / 440) * 1.35;
+              const ch = sp.height * c.scale * (W / 440) * 0.28;
+              ctx.globalAlpha = 0.13 * dayF * clearFactor;
+              ctx.drawImage(sp, c.x * W - cw / 2, c.y * H + Math.sin(tSec * 0.25 * mv + c.phase) * 4, cw, ch);
+            }
+            ctx.restore();
+          }
         }
 
         // Render active shooting stars
@@ -2269,7 +2479,6 @@
             ctx.lineTo(tx, ty);
             ctx.stroke();
 
-            // Bright head glow
             ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.arc(m.x, m.y, m.width * 1.15, 0, Math.PI * 2);
@@ -2278,28 +2487,50 @@
           ctx.restore();
         }
 
-        // 3. Multi-Layered Continuously Drifting Volumetric Clouds
+        // 3. Multi-Layered Continuously Drifting Volumetric Clouds (edge-masked, zero stripes!)
         if (cur.cloud > 0.05) {
           ctx.save();
+          const nightDim = lerp(1.0, 0.58, cur.night);
           for (let i = 0; i < clouds.length; i++) {
             const c = clouds[i];
             if (mv) {
               c.x += c.speed * cur.wind * dt;
-              if (c.x > 1.38) c.x = -0.38;
+              if (c.x > 1.48) c.x = -0.48;
             }
             const sp = cloudSprites[c.sprite];
-            const cw = sp.width * c.scale * (W / 390);
-            const ch = sp.height * c.scale * (W / 390) * 0.80;
+            const cw = sp.width * c.scale * (W / 420);
+            const ch = sp.height * c.scale * (W / 420) * 0.76;
             const cx = c.x * W - cw / 2;
             const cy = c.y * H + Math.sin(tSec * (0.22 + c.layer * 0.08) * mv + c.phase) * c.bobAmp - ch * 0.25;
-            const darkness = cur.rain > 0.3 ? 0.86 : 1.0;
-            ctx.globalAlpha = Math.min(1, c.alpha * cur.cloud * darkness);
+            const darkness = cur.rain > 0.3 ? 0.85 : 1.0;
+            ctx.globalAlpha = Math.min(1, c.alpha * cur.cloud * darkness * nightDim);
             ctx.drawImage(sp, cx, cy, cw, ch);
           }
           ctx.restore();
         }
 
-        // Subtle lightning flash on heavy rain (>=75%)
+        // 4. Atmospheric Fog / Mist Layer
+        if (cur.fog > 0.02 && fogSprite) {
+          ctx.save();
+          const fogNightDim = lerp(1.0, 0.62, cur.night);
+          for (let i = 0; i < fogBanks.length; i++) {
+            const fb = fogBanks[i];
+            if (mv) {
+              fb.x += fb.speed * Math.max(0.5, cur.wind * 0.7) * dt;
+              if (fb.x > 1.55) fb.x = -0.55;
+              if (fb.x < -0.55) fb.x = 1.55;
+            }
+            const fw = fogSprite.width * fb.scaleX * (W / 380);
+            const fh = fogSprite.height * fb.scaleY * (W / 380);
+            const fx = fb.x * W - fw / 2;
+            const fy = fb.y * H + Math.sin(tSec * 0.18 * mv + fb.phase) * 10 - fh / 2;
+            ctx.globalAlpha = Math.min(1, fb.alpha * cur.fog * fogNightDim);
+            ctx.drawImage(fogSprite, fx, fy, fw, fh);
+          }
+          ctx.restore();
+        }
+
+        // Subtle lightning flash on thunderstorm / heavy rain
         if (cur.storm > 0.2 && mv) {
           nextLightning -= dt;
           if (nextLightning <= 0) {
@@ -2313,7 +2544,7 @@
           }
         }
 
-        // 4. Wind-Driven Rain
+        // 5. Wind-Driven Rain
         if (cur.rain > 0.03) {
           ctx.save();
           ctx.lineCap = 'round';
@@ -2341,7 +2572,7 @@
           ctx.restore();
         }
 
-        // 5. Drifting Snowflakes
+        // 6. Drifting Snowflakes
         if (cur.snow > 0.03) {
           ctx.save();
           for (let i = 0; i < flakes.length; i++) {
@@ -2356,7 +2587,7 @@
             const px = f.x * W;
             const py = f.y * H;
             const r = f.r * f.z;
-            const alpha = (0.25 + 0.62 * f.z) * cur.snow;
+            const alpha = (0.26 + 0.62 * f.z) * cur.snow;
             const fg = ctx.createRadialGradient(px, py, 0, px, py, r * 1.9);
             fg.addColorStop(0, `rgba(245,250,255,${alpha.toFixed(3)})`);
             fg.addColorStop(0.55, `rgba(225,238,255,${(alpha * 0.55).toFixed(3)})`);
@@ -2515,7 +2746,10 @@
       </svg>`;
     }
 
-    function getConditionTitle(rainProb, snowy = false) {
+    function getConditionTitle(rainProb, snowy = false, skyKind = null) {
+      if (skyKind === 'fog') return 'Fog';
+      if (skyKind === 'snow') return 'Snow';
+      if (skyKind === 'rain') return 'Rain';
       if (rainProb >= 60) return snowy ? 'Snow' : 'Rain';
       if (rainProb >= 35) return 'Cloudy';
       if (rainProb >= 20) return 'Partly Cloudy';
@@ -2595,6 +2829,34 @@
         sunsetCountdown: formatCountdownDetailed(sunsetDiff),
         isSunriseNext: sunriseDiff < sunsetDiff
       };
+    }
+
+    function getTimeOfDayState(city, apiSunData) {
+      const nowMins = getCityNowMinutes(city.utcOffset);
+      const sunToday = apiSunData?.today || computeSunTimes(city.lat, city.lon, city.utcOffset, 0);
+      const sr = sunToday.sunriseMins;
+      const ss = sunToday.sunsetMins;
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const smooth = (t) => t * t * (3 - 2 * t);
+
+      // Dawn window: ~45 min before sunrise to ~55 min after sunrise
+      const dawnDist = Math.abs(nowMins - (sr + 5));
+      const dawn = dawnDist < 55 ? smooth(1 - dawnDist / 55) : 0;
+
+      // Dusk window: ~55 min before sunset to ~45 min after sunset
+      const duskDist = Math.abs(nowMins - (ss - 5));
+      const dusk = duskDist < 55 ? smooth(1 - duskDist / 55) : 0;
+
+      // Night weight: 1 at night, 0 during day, smooth transition across sunrise & sunset
+      let night = 0;
+      if (nowMins < sr - 35 || nowMins > ss + 35) {
+        night = 1;
+      } else if (nowMins <= sr + 35) {
+        night = 1 - smooth(clamp01((nowMins - (sr - 35)) / 70));
+      } else if (nowMins >= ss - 35) {
+        night = smooth(clamp01((nowMins - (ss - 35)) / 70));
+      }
+      return { night, dawn, dusk };
     }
 
     function getRainCountdown(city, rainTimeline, snowy = false) {
@@ -2712,6 +2974,7 @@
       return {
         city,
         wind: mean(om.wind, wa?.wind),
+        weatherCode: om.weatherCode ?? null,
         dayTemps: om.dayTemps ? om.dayTemps.map((t, i) => mean(t, wa?.dayTemps?.[i])) : null,
         currentNow: mean(om.currentTemp, wa?.currentTemp) ?? days[0].avgMax,
         yesterdayAvg: om.yesterdayMax,
@@ -2733,7 +2996,7 @@
     async function fetchBatchOpenMeteo(cityBatch) {
       const lats = cityBatch.map(c => c.lat).join(',');
       const lons = cityBatch.map(c => c.lon).join(',');
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,precipitation,wind_speed_10m&wind_speed_unit=ms&hourly=precipitation_probability,precipitation,temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&past_days=1&forecast_days=3`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,precipitation,wind_speed_10m,weather_code&wind_speed_unit=ms&hourly=precipitation_probability,precipitation,temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&past_days=1&forecast_days=3`;
 
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 5000);
@@ -2770,6 +3033,7 @@
         const om = {
           currentTemp: item.current?.temperature_2m,
           wind: item.current?.wind_speed_10m,
+          weatherCode: item.current?.weather_code ?? null,
           dayTemps: item.hourly?.temperature_2m ? item.hourly.temperature_2m.slice(24, 48) : null,
           yesterdayMax: d.temperature_2m_max[0],
           dates: [d.time[1], d.time[2], d.time[3]],
@@ -2845,11 +3109,24 @@
       const rainInfo = getRainCountdown(activeCity, state.rainTimeline, isSnowy(state));
       const d0 = state.days[0], d1 = state.days[1], d2 = state.days[2];
 
-      const skyKind = (/^(Raining|Snowing)/.test(rainInfo.title) || d0.avgRain >= 60)
-        ? (isSnowy(state) ? 'snow' : 'rain')
-        : (d0.avgRain >= 20 ? 'cloud' : 'clear');
+      const wc = state.weatherCode;
+      const isFogCode = wc === 45 || wc === 48;
+      const isSnowCode = wc != null && [71, 73, 75, 77, 85, 86].includes(wc);
+      const isRainCode = wc != null && [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(wc);
+      const isStormCode = wc != null && [95, 96, 99].includes(wc);
 
-      WeatherCanvas.setWeather(sun.isSunriseNext, skyKind, d0.avgRain, state.wind);
+      const skyKind = isFogCode
+        ? 'fog'
+        : isSnowCode
+          ? 'snow'
+          : isRainCode
+            ? 'rain'
+            : (/^(Raining|Snowing)/.test(rainInfo.title) || d0.avgRain >= 60)
+              ? (isSnowy(state) ? 'snow' : 'rain')
+              : (wc === 2 || wc === 3 || d0.avgRain >= 20 ? 'cloud' : 'clear');
+
+      const timeState = getTimeOfDayState(activeCity, state.apiSunData);
+      WeatherCanvas.setWeather(timeState, skyKind, d0.avgRain, state.wind, isStormCode);
 
       const isLG = settings.theme === 'lg';
       const gAttr = isLG ? 'data-glass="clear"' : '';
@@ -2861,7 +3138,7 @@
           ${skyHTML(sun.isSunriseNext, skyKind)}
           <div class="hero-top">
             <div class="hero-degree">${formatHeroNumber(state.currentNow)}</div>
-            <div class="hero-condition">${getConditionTitle(d0.avgRain, isSnowy(state))}</div>
+            <div class="hero-condition">${getConditionTitle(d0.avgRain, isSnowy(state), skyKind)}</div>
             <div class="hero-hl-line">
               ${isLG
                 ? `<span>H:${formatCompactHL(d0.avgMax)}</span><span>L:${formatCompactHL(d0.avgMin)}</span>
